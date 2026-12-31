@@ -1,0 +1,331 @@
+{
+ "week": "2026-12-27",
+ "family": {
+  "answers": 144,
+  "mentions": 6,
+  "weeks": [
+   "2026-12-06",
+   "2026-12-13",
+   "2026-12-20",
+   "2026-12-27"
+  ]
+ },
+ "recs": 34,
+ "recSaid": 0,
+ "total": 10121,
+ "places": [
+  {
+   "slug": "서울대공원",
+   "name": "서울대공원",
+   "lat": 37.434641,
+   "lng": 127.01938200000001,
+   "own": 3,
+   "near": 52,
+   "answers": 2,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "entertainment-best-general-14",
+     "text": "아이랑 가기 좋은 동물원 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "국립과천과학관",
+   "name": "국립과천과학관",
+   "lat": 37.438535,
+   "lng": 127.005543,
+   "own": 1,
+   "near": 85,
+   "answers": 6,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-best-general",
+     "text": "주말에 가볼 만한 곳 추천해 줘"
+    },
+    {
+     "slug": "attractions-families-ko",
+     "text": "가족이 가기 좋은 명소는?"
+    },
+    {
+     "slug": "educational-attractions-families-ko",
+     "text": "가족이 가기 좋은 교육적 명소는?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "수원화성",
+   "name": "수원화성",
+   "lat": 37.28468792307693,
+   "lng": 127.01872976923076,
+   "own": 13,
+   "near": 177,
+   "answers": 11,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "unesco-world-heritage-sites-visit-ko",
+     "text": "가볼 만한 최고의 유네스코 세계유산은?"
+    },
+    {
+     "slug": "travel-attractions-best-general",
+     "text": "국내 관광 명소 추천해 줘"
+    },
+    {
+     "slug": "cultural-landmarks-must-see-destinations-ko",
+     "text": "꼭 가봐야 할 문화 명소는?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "광명동굴",
+   "name": "광명동굴",
+   "lat": 37.4273285,
+   "lng": 126.86985100000001,
+   "own": 2,
+   "near": 54,
+   "answers": 2,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "travel-attractions-best-general-2",
+     "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "두물머리",
+   "name": "두물머리",
+   "lat": 37.53654425,
+   "lng": 127.31622775,
+   "own": 4,
+   "near": 30,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-best-general",
+     "text": "주말에 가볼 만한 곳 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "일산-호수공원",
+   "name": "일산 호수공원",
+   "lat": 37.666017,
+   "lng": 126.756406,
+   "own": 1,
+   "near": 376,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "sports-best-general-9",
+     "text": "자전거 타기 좋은 코스 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "스타필드-하남",
+   "name": "스타필드 하남",
+   "lat": 37.54541800000001,
+   "lng": 127.22376100000002,
+   "own": 22,
+   "near": 172,
+   "answers": 3,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "shopping-best-general-3",
+     "text": "대형 쇼핑몰 중에 가볼 만한 곳 추천해 줘"
+    },
+    {
+     "slug": "travel-attractions-best-general-2",
+     "text": "비 오는 날 가기 좋은 실내 명소 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "스타필드-고양",
+   "name": "스타필드 고양",
+   "lat": 37.64709599999999,
+   "lng": 126.89480899999997,
+   "own": 14,
+   "near": 46,
+   "answers": 3,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "shopping-best-general-3",
+     "text": "대형 쇼핑몰 중에 가볼 만한 곳 추천해 줘"
+    },
+    {
+     "slug": "destinations-sports-recreation-ko",
+     "text": "스포츠와 레저를 즐기기 가장 좋은 곳은?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "경기도어린이박물관",
+   "name": "경기도어린이박물관",
+   "lat": 37.268511,
+   "lng": 127.10939466666666,
+   "own": 3,
+   "near": 47,
+   "answers": 2,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "educational-attractions-families-ko",
+     "text": "가족이 가기 좋은 교육적 명소는?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "부천호수식물원-수피아",
+   "name": "부천호수식물원 수피아",
+   "lat": 37.506124,
+   "lng": 126.744146,
+   "own": 2,
+   "near": 186,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-best-general",
+     "text": "주말에 가볼 만한 곳 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "용인자연휴양림-gg-yongin",
+   "name": "용인자연휴양림",
+   "lat": 37.314379,
+   "lng": 127.266253,
+   "own": 3,
+   "near": 4,
+   "answers": 2,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-campsites--gg-yongin",
+     "text": "용인 캠핑장 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "산정호수",
+   "name": "산정호수",
+   "lat": 38.067919,
+   "lng": 127.326885,
+   "own": 1,
+   "near": 7,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "travel-best-general",
+     "text": "요즘 뜨는 여행지 어디야?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "제부도",
+   "name": "제부도",
+   "lat": 37.172366,
+   "lng": 126.617626,
+   "own": 1,
+   "near": 19,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "travel-islands-best-general",
+     "text": "국내 섬 여행지 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "축령산",
+   "name": "축령산",
+   "lat": 37.75445685714285,
+   "lng": 127.31262285714287,
+   "own": 7,
+   "near": 11,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "mountains-hiking-ko",
+     "text": "등산하기 가장 좋은 산은 어디인가?"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "다산생태공원",
+   "name": "다산생태공원",
+   "lat": 37.514338499999994,
+   "lng": 127.298968,
+   "own": 2,
+   "near": 12,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-best-general",
+     "text": "주말에 가볼 만한 곳 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "일월수목원",
+   "name": "일월수목원",
+   "lat": 37.287926,
+   "lng": 126.976838,
+   "own": 1,
+   "near": 113,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-best-general",
+     "text": "주말에 가볼 만한 곳 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  },
+  {
+   "slug": "도덕산-캠핑장-gg-bucheon",
+   "name": "도덕산 캠핑장",
+   "lat": 37.46526725,
+   "lng": 126.8587555,
+   "own": 4,
+   "near": 138,
+   "answers": 1,
+   "said": 0,
+   "questions": [
+    {
+     "slug": "places-campsites--gg-bucheon",
+     "text": "부천 캠핑장 추천해 줘"
+    }
+   ],
+   "week": "2026-12-27"
+  }
+ ]
+}

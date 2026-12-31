@@ -1,0 +1,3593 @@
+{
+ "answers": 144,
+ "mentions": 6,
+ "weeks": [
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27"
+ ],
+ "quotes": [
+  {
+   "question": "entertainment-best-general-14",
+   "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+   "question": "entertainment-best-general-13",
+   "model": "serpapi/naver-ai-overview"
+  },
+  {
+   "question": "entertainment-best-general-14",
+   "model": "anthropic/claude-haiku-5.5"
+  },
+  {
+   "question": "entertainment-best-general-14",
+   "model": "serpapi/naver-ai-overview"
+  },
+  {
+   "question": "entertainment-best-general-14",
+   "model": "serpapi/google-ai-overview"
+  },
+  {
+   "question": "entertainment-best-general-14",
+   "model": "serpapi/naver-ai-mode"
+  }
+ ],
+ "places": [
+  {
+   "id": "eeed9687-8dec-4691-80a3-43decf81d1bc",
+   "slug": "국립중앙박물관",
+   "name": "국립중앙박물관",
+   "answers": 33,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8",
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "9029e567-f6ed-4d2d-9d3b-827c7c4f85d4",
+   "slug": "에버랜드",
+   "name": "에버랜드",
+   "answers": 29,
+   "toiletAnswers": 1,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-12",
+    "educational-attractions-families-ko",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "0cb54afa-b599-4917-b2b9-b850e5414cbb",
+   "slug": "국립경주박물관",
+   "name": "국립경주박물관",
+   "answers": 28,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "87e1558f-192b-459b-bce9-d8d45dd73de4",
+   "slug": "코엑스-아쿠아리움",
+   "name": "코엑스 아쿠아리움",
+   "answers": 24,
+   "toiletAnswers": 1,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-13",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "a99c8d3c-0072-4c5b-89d2-20efa2967843",
+   "slug": "아쿠아플라넷-제주",
+   "name": "아쿠아플라넷 제주",
+   "answers": 23,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-13",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "03042b6b-adf2-4364-8359-21a7c2bc387d",
+   "slug": "롯데월드-어드벤처",
+   "name": "롯데월드 어드벤처",
+   "answers": 23,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "0510d5c0-f78c-4e21-b5a2-9a38ec0299b2",
+   "slug": "캐리비안베이",
+   "name": "캐리비안베이",
+   "answers": 23,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "afcdd270-234b-4ad9-980b-1728ceaec54d",
+   "slug": "서울대공원-동물원",
+   "name": "서울대공원 동물원",
+   "answers": 21,
+   "toiletAnswers": 5,
+   "models": 6,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "cd8cc7dd-f240-4a39-96f0-acbbd888fba0",
+   "slug": "경주월드",
+   "name": "경주월드",
+   "answers": 21,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "2bf451a9-0070-447b-a896-71054cee4878",
+   "slug": "김해-롯데워터파크",
+   "name": "김해 롯데워터파크",
+   "answers": 21,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "dcffb5f9-d226-425b-83c8-0a88fc78d647",
+   "slug": "롯데월드-아쿠아리움",
+   "name": "롯데월드 아쿠아리움",
+   "answers": 21,
+   "toiletAnswers": 1,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-13",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "083a5c48-319e-4f93-842d-dbc36d3f8041",
+   "slug": "sea-life-아쿠아리움",
+   "name": "SEA LIFE 아쿠아리움",
+   "answers": 21,
+   "toiletAnswers": 2,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-13",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "f6a4c77f-daa6-4b0c-8768-39c587985549",
+   "slug": "오션월드",
+   "name": "오션월드",
+   "answers": 19,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "36a2b13d-10ee-4ba5-b626-aba2e0ebb311",
+   "slug": "서울랜드",
+   "name": "서울랜드",
+   "answers": 18,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "0470c8f2-9055-4c83-8dcf-12ff8debfa67",
+   "slug": "국립과천과학관",
+   "name": "국립과천과학관",
+   "answers": 17,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "45efbc9f-1fdb-4753-80da-496525e3ced6",
+   "slug": "아쿠아플라넷-여수",
+   "name": "아쿠아플라넷 여수",
+   "answers": 16,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "f087c330-f6c4-47df-a0ab-f4699ed525e6",
+   "slug": "대구-이월드",
+   "name": "대구 이월드",
+   "answers": 15,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "0ae9c3fc-36c4-4b7c-877a-b47fdbb10ed5",
+   "slug": "아쿠아플라넷-일산",
+   "name": "아쿠아플라넷 일산",
+   "answers": 14,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-13",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "7fa017a3-0c6a-4a3e-be66-420a23c66d1f",
+   "slug": "설악-워터피아",
+   "name": "설악 워터피아",
+   "answers": 13,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "entertainment-best-general-12",
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "36e851b2-574f-4e1a-aa06-5e650096bece",
+   "slug": "대한민국역사박물관",
+   "name": "대한민국역사박물관",
+   "answers": 12,
+   "toiletAnswers": 0,
+   "models": 6,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "3350f9da-bafd-4b61-b7f3-e305f154a3a3",
+   "slug": "웅진플레이도시",
+   "name": "웅진플레이도시",
+   "answers": 11,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "250296ae-0946-4cbf-826a-bea9e6e6dfdd",
+   "slug": "국립중앙박물관-어린이박물관",
+   "name": "국립중앙박물관 어린이박물관",
+   "answers": 10,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "6223e387-a534-424b-b886-0d8627d0c343",
+   "slug": "국립민속박물관",
+   "name": "국립민속박물관",
+   "answers": 10,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ae976590-5a19-4618-b3ac-5f22ba78c960",
+   "slug": "레고랜드-코리아-리조트",
+   "name": "레고랜드 코리아 리조트",
+   "answers": 10,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "ed812462-1a25-46b4-9286-fe211d3af952",
+   "slug": "에버랜드-주토피아",
+   "name": "에버랜드 주토피아",
+   "answers": 10,
+   "toiletAnswers": 1,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "8a66d64c-3b5a-4f5e-9f72-e98c587330ef",
+   "slug": "주렁주렁-동물원-영등포점",
+   "name": "주렁주렁 동물원 영등포점",
+   "answers": 10,
+   "toiletAnswers": 3,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "7581c0a4-8f82-4667-a6a0-004ecb47db3d",
+   "slug": "전쟁기념관",
+   "name": "전쟁기념관",
+   "answers": 9,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8",
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "2d830da8-60aa-4e58-a634-bbaa3cf5ef80",
+   "slug": "국립부여박물관",
+   "name": "국립부여박물관",
+   "answers": 9,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "f974569b-69c2-4115-8883-e849ceb5ee09",
+   "slug": "국립해양박물관",
+   "name": "국립해양박물관",
+   "answers": 9,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ad0a2bc5-da74-43c7-bbf1-7bddd1f325ec",
+   "slug": "스플라스-리솜",
+   "name": "스플라스 리솜",
+   "answers": 9,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "291d2a2e-d83c-4033-a3e6-d16426a4bb28",
+   "slug": "부산-클럽디오아시스",
+   "name": "부산 클럽디오아시스",
+   "answers": 9,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "7b503cdc-9ef2-4076-829b-4829ce7bfd44",
+   "slug": "서울어린이대공원-동물원",
+   "name": "서울어린이대공원 동물원",
+   "answers": 9,
+   "toiletAnswers": 2,
+   "models": 5,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "94fa08a9-82ba-4061-8ef9-c8997e4438af",
+   "slug": "서대문자연사박물관",
+   "name": "서대문자연사박물관",
+   "answers": 8,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "827a082f-10b6-444a-baca-a24261dd2e34",
+   "slug": "국립고궁박물관",
+   "name": "국립고궁박물관",
+   "answers": 8,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "54180f08-1800-44bf-ac8e-d5aa98aa2944",
+   "slug": "원마운트-워터파크",
+   "name": "원마운트 워터파크",
+   "answers": 8,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "deaf0ad6-d325-43dc-a700-75a3f7ba3cb2",
+   "slug": "대구-아쿠아리움",
+   "name": "대구 아쿠아리움",
+   "answers": 8,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "f73149c3-e933-467d-b15a-afb5f7649680",
+   "slug": "홍천-알파카월드",
+   "name": "홍천 알파카월드",
+   "answers": 8,
+   "toiletAnswers": 4,
+   "models": 4,
+   "questions": [
+    "entertainment-best-general-14",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ad17bf7a-eea9-45b5-b303-f7812c596d8b",
+   "slug": "국립어린이과학관",
+   "name": "국립어린이과학관",
+   "answers": 7,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0bb84eaf-28a4-4639-ac19-b5b09e228709",
+   "slug": "뮤지엄-산",
+   "name": "뮤지엄 산",
+   "answers": 7,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8",
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "2983b9c5-13a7-48a9-832d-b2f5226cd435",
+   "slug": "서울공예박물관",
+   "name": "서울공예박물관",
+   "answers": 7,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "cultural-best-general-8",
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "1b568443-173a-4e71-af77-b8e868b35166",
+   "slug": "아쿠아플라넷-광교",
+   "name": "아쿠아플라넷 광교",
+   "answers": 7,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "87fbda11-6761-462b-9ef9-1eea531ba43a",
+   "slug": "서울어린이대공원",
+   "name": "서울어린이대공원",
+   "answers": 7,
+   "toiletAnswers": 1,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "9257006b-0011-4cfc-a8f5-9e3cf9c75972",
+   "slug": "국립중앙과학관",
+   "name": "국립중앙과학관",
+   "answers": 6,
+   "toiletAnswers": 0,
+   "models": 5,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "cbebcb2d-278f-4007-b842-c28cb6a567a3",
+   "slug": "국립제주박물관",
+   "name": "국립제주박물관",
+   "answers": 6,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "be435267-a826-4b7f-9052-a610910ff4bc",
+   "slug": "레고랜드-코리아",
+   "name": "레고랜드 코리아",
+   "answers": 6,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "6ae79fd7-4e53-4fb8-ac64-5d325ad9e733",
+   "slug": "롯데월드-어드벤처-부산",
+   "name": "롯데월드 어드벤처 부산",
+   "answers": 6,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "4367a191-9d43-45c8-a7dc-ce201d4d5b01",
+   "slug": "테르메덴",
+   "name": "테르메덴",
+   "answers": 6,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-12",
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "55fe6588-c6fb-4f48-9e95-1acbc06b05da",
+   "slug": "대전-오월드",
+   "name": "대전 오월드",
+   "answers": 6,
+   "toiletAnswers": 1,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "aabe621e-20ee-42f2-a1f4-2f39ddd78b92",
+   "slug": "주렁주렁-하남점",
+   "name": "주렁주렁 하남점",
+   "answers": 6,
+   "toiletAnswers": 2,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "4e51fbff-3d7b-4725-97e3-10f8709d08af",
+   "slug": "서울상상나라",
+   "name": "서울상상나라",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a7fc457d-61a8-4b11-a35a-99d82818f797",
+   "slug": "순천만-습지",
+   "name": "순천만 습지",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "2a5b8c5e-85df-4a82-9260-09b82e940307",
+   "slug": "경주-역사유적지구",
+   "name": "경주 역사유적지구",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "7b10d5a3-933b-498a-a9b5-72bc72e9332f",
+   "slug": "불국사",
+   "name": "불국사",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "2f29566f-c5a0-447d-8cf9-6f6935d5d45a",
+   "slug": "경기도어린이박물관",
+   "name": "경기도어린이박물관",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "330809e4-b71c-475a-b56c-a8bd09bd8df2",
+   "slug": "국립공주박물관",
+   "name": "국립공주박물관",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "8b2eb074-c88f-4b4b-963e-38ff49564d9e",
+   "slug": "국립현대미술관-서울",
+   "name": "국립현대미술관 서울",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8",
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "34d46cce-89c1-458e-be23-b6a2b532dd23",
+   "slug": "국립항공박물관",
+   "name": "국립항공박물관",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "4db464bb-5195-4298-b644-fc9b642737b0",
+   "slug": "서울역사박물관",
+   "name": "서울역사박물관",
+   "answers": 5,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "2220e0a6-e8a1-4054-a1c3-6da51706174d",
+   "slug": "농협경제지주-안성팜랜드",
+   "name": "농협경제지주 안성팜랜드",
+   "answers": 5,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "3036f3f2-0e89-4482-b860-42053d7b41d7",
+   "slug": "국립부산과학관",
+   "name": "국립부산과학관",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 4,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "eabfaba0-b317-44d0-b015-fb7423a5ac66",
+   "slug": "한국민속촌",
+   "name": "한국민속촌",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "38e4ba4f-04a2-43f1-8cc1-f9e13bbde568",
+   "slug": "서울로봇인공지능과학관-raim",
+   "name": "서울로봇인공지능과학관 (RAIM)",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0a00d1d6-6f66-45d5-8feb-14ccc9e88719",
+   "slug": "순천만국가정원",
+   "name": "순천만국가정원",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "8b55ff67-83c1-427f-9664-19825b0be57a",
+   "slug": "국립민속박물관-어린이박물관",
+   "name": "국립민속박물관 어린이박물관",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9c5aafa4-8f1c-4a9a-b778-4263ebf28352",
+   "slug": "독립기념관",
+   "name": "독립기념관",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "fc9431df-916e-4ff4-8239-37287443b97c",
+   "slug": "리움미술관",
+   "name": "리움미술관",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "bf2820bc-ac51-430a-894d-7673798d58b1",
+   "slug": "경기도박물관",
+   "name": "경기도박물관",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "fbfd61ea-af36-4c92-838a-a969a67ac417",
+   "slug": "키자니아",
+   "name": "키자니아",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "ce6c718d-f8a9-4e17-9c93-2170a5a436d9",
+   "slug": "플레이타임-실내-놀이공간",
+   "name": "플레이타임 (실내 놀이공간)",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "81777953-17dc-4f17-ba50-f429f49f8a02",
+   "slug": "주렁주렁",
+   "name": "주렁주렁",
+   "answers": 4,
+   "toiletAnswers": 1,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "abcc2ba3-b67e-4eed-9a8b-1c6f5223579c",
+   "slug": "인천대공원-어린이동물원",
+   "name": "인천대공원 어린이동물원",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "700a27f0-09a1-4c2a-b9f9-846cc400169b",
+   "slug": "주렁주렁-동탄점",
+   "name": "주렁주렁 동탄점",
+   "answers": 4,
+   "toiletAnswers": 1,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "7455e53c-774e-4257-9c84-01b43a6286f8",
+   "slug": "헬로애니멀",
+   "name": "헬로애니멀",
+   "answers": 4,
+   "toiletAnswers": 1,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "e1bc2ce2-b4a4-4b6d-ae4e-28647c06b063",
+   "slug": "대릉원",
+   "name": "대릉원",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "c1224c54-69ae-467a-aeb4-fda7850a14bc",
+   "slug": "국립생태원",
+   "name": "국립생태원",
+   "answers": 4,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ef907a25-d204-4bc9-98ff-4a682228150f",
+   "slug": "오산버드파크",
+   "name": "오산버드파크",
+   "answers": 4,
+   "toiletAnswers": 1,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "ec1bfc57-4e1f-418e-823f-bb673fe534cd",
+   "slug": "우포늪",
+   "name": "우포늪",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "81f36b04-ac78-43b6-9a38-6fb71633790c",
+   "slug": "안성-팜랜드",
+   "name": "안성 팜랜드",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "d66ad6b6-6d41-439a-b7b1-51f777ca824f",
+   "slug": "경복궁",
+   "name": "경복궁",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "4a83ff6c-8b5b-4d8b-a32c-4c2da665d4bc",
+   "slug": "창덕궁",
+   "name": "창덕궁",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0e25838f-cf7d-4a20-ba8f-0267849e37d3",
+   "slug": "종묘",
+   "name": "종묘",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "e37fa335-3b4e-4327-afd7-e4ea956acd2f",
+   "slug": "아침고요가족동물원",
+   "name": "아침고요가족동물원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "f1eabb5a-7382-464a-b002-122644b89c91",
+   "slug": "쥬니멀-동물원",
+   "name": "쥬니멀 동물원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "a5e414a0-816d-4e39-b451-09bb9d773aca",
+   "slug": "서울숲",
+   "name": "서울숲",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "789bf2f3-ab77-4999-b7ac-17ae897edc9a",
+   "slug": "대만-국립고궁박물원",
+   "name": "대만 국립고궁박물원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "af0ea536-2b8c-49a1-bbc4-e84e205ebe2a",
+   "slug": "국립전주박물관",
+   "name": "국립전주박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "aba4078b-c5ee-4a0e-b394-5631162db1d0",
+   "slug": "부산박물관",
+   "name": "부산박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "38bb54d0-5a2d-46cd-984b-86f8101cd3d1",
+   "slug": "한국은행-화폐박물관",
+   "name": "한국은행 화폐박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "2416706e-b60a-4373-8c43-82b493a6b4b5",
+   "slug": "뽀로로파크-일산킨텍스점",
+   "name": "뽀로로파크 일산킨텍스점",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "def97168-8937-4bad-be6b-ae3340a998ca",
+   "slug": "삼국유사테마파크",
+   "name": "삼국유사테마파크",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "db40c519-57dc-4995-8c3e-9f72f8ee8580",
+   "slug": "스플라스-스파-워터파크",
+   "name": "스플라스 스파&워터파크",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "3ddd7996-1e2f-458d-93ee-3d2590481374",
+   "slug": "아쿠아필드",
+   "name": "아쿠아필드",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "2fc037ca-7483-471d-ab61-45019a92c675",
+   "slug": "라라쥬-동물원-부산-강서구",
+   "name": "라라쥬 동물원 (부산 강서구)",
+   "answers": 3,
+   "toiletAnswers": 3,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "41d0fb3b-71f8-4352-acd4-7cee4adc79bc",
+   "slug": "전주동물원",
+   "name": "전주동물원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "e0f4f389-0a69-4b1f-988b-ffa5b372ec2a",
+   "slug": "어린이대공원",
+   "name": "어린이대공원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9fb84689-4633-4c7f-90f7-77d0a8630f3a",
+   "slug": "키자니아-서울",
+   "name": "키자니아 서울",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "ee30bfb2-8dd0-43e3-a4fe-c19d614af841",
+   "slug": "첨성대",
+   "name": "첨성대",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9638d492-33f0-42d3-acce-57ca254bc9b3",
+   "slug": "인천어린이과학관",
+   "name": "인천어린이과학관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "58590f97-9f18-4f08-844d-a8ca78bf2927",
+   "slug": "우리옛돌박물관",
+   "name": "우리옛돌박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "77b372d4-cbbb-4827-8a33-eeb6614e28c1",
+   "slug": "국립춘천박물관",
+   "name": "국립춘천박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "7b383366-c558-4ef4-8548-a5f1cc492985",
+   "slug": "국립광주박물관",
+   "name": "국립광주박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "ea4894a6-afde-401c-84f0-b01099bc2d5b",
+   "slug": "국립세계문자박물관",
+   "name": "국립세계문자박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "5acfa828-b639-4b9f-b6e1-fccc98daa11c",
+   "slug": "삼성화재-모빌리티뮤지엄",
+   "name": "삼성화재 모빌리티뮤지엄",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "b2cc021b-6cc2-4e8b-8120-f6a3a0bef1cc",
+   "slug": "국립-태권도-박물관",
+   "name": "국립 태권도 박물관",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "1c8f95ce-52dd-43e1-8388-31a2f5bd6fbb",
+   "slug": "웰리힐리-워터플래닛",
+   "name": "웰리힐리 워터플래닛",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "e904ad55-5aba-4007-a638-f03d5a2d48e6",
+   "slug": "레고랜드-춘천",
+   "name": "레고랜드 (춘천)",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "1353c875-0a92-46b1-a7ea-a93a72b5505d",
+   "slug": "대구-네이처파크",
+   "name": "대구 네이처파크",
+   "answers": 3,
+   "toiletAnswers": 1,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "57133975-629e-49d0-bac1-bf0a515e5305",
+   "slug": "울산대공원-동물원",
+   "name": "울산대공원 동물원",
+   "answers": 3,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "deed7276-742c-456e-a250-b5d710e621fd",
+   "slug": "대전-쥬니멀동물원",
+   "name": "대전 쥬니멀동물원",
+   "answers": 3,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "56240a3f-8dcc-49d0-bbb8-d88a9ce0dcd0",
+   "slug": "국립수목원",
+   "name": "국립수목원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "e08e51c9-8599-45d2-aba7-e9ddada84cf9",
+   "slug": "서울대공원",
+   "name": "서울대공원",
+   "answers": 3,
+   "toiletAnswers": 0,
+   "models": 3,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "8f4c9159-6417-4643-b8e6-f3b902bcac3a",
+   "slug": "국립어린이박물관-세종",
+   "name": "국립어린이박물관 (세종)",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "98e830a7-e491-4694-b7e5-7268912e9d3e",
+   "slug": "강화도",
+   "name": "강화도",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9f0793b4-1a47-4b41-9386-85c18fe6643b",
+   "slug": "안면도",
+   "name": "안면도",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "c5c36700-56b4-43af-ad28-a4236f1f4d44",
+   "slug": "한택식물원",
+   "name": "한택식물원",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a49813da-4f3b-4c69-b538-75eeed87a507",
+   "slug": "부여-공주-백제-유적",
+   "name": "부여·공주 백제 유적",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "6a44a10c-0c3a-453f-b304-9555791217b5",
+   "slug": "영월-별마로-천문대",
+   "name": "영월 별마로 천문대",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "bb9857bb-33cd-41c0-881e-ed907a18bb4e",
+   "slug": "양구국토정중앙천문대",
+   "name": "양구국토정중앙천문대",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "c63512b8-f3e1-40ff-8181-8f075b5b2e4e",
+   "slug": "해남공룡박물관",
+   "name": "해남공룡박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "ab00c4ba-143c-46e2-bbab-ae896843c515",
+   "slug": "에코리움",
+   "name": "에코리움",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "7a383329-8d76-4370-b624-3429bac25899",
+   "slug": "어메이징파크",
+   "name": "어메이징파크",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "064a550e-d331-48f1-99cf-62e81cff881f",
+   "slug": "제주과학탐구체험관",
+   "name": "제주과학탐구체험관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "d54fae2c-7af0-4fe7-a7e6-1da09ca7998e",
+   "slug": "타이베이-시립-동물원",
+   "name": "타이베이 시립 동물원",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "804e29dc-c7f7-4799-b472-c444aa676b3e",
+   "slug": "국립한글박물관",
+   "name": "국립한글박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "2ba9ac76-0c35-4b31-99aa-d81400f673e2",
+   "slug": "국립현대미술관",
+   "name": "국립현대미술관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "a1fe795f-0455-4d55-bbaf-0f41e1e3717f",
+   "slug": "국립현대미술관-청주",
+   "name": "국립현대미술관 청주",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "37e1b3df-cc18-44f7-89cf-eda34a2440c5",
+   "slug": "국립기상박물관",
+   "name": "국립기상박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "cf454df1-b0c2-47f8-b20e-c83c792453dc",
+   "slug": "여주-루덴시아-테마파크",
+   "name": "여주 루덴시아 테마파크",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "b0f663f1-28d8-4136-a313-134cb1dace0e",
+   "slug": "임실치즈테마파크",
+   "name": "임실치즈테마파크",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "ab1039ab-4d56-415c-ae22-6cba50f2fcf1",
+   "slug": "아쿠아필드-하남",
+   "name": "아쿠아필드 하남",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "bbf94c7d-b052-4d8d-bffe-8accb9a8c792",
+   "slug": "하피랜드",
+   "name": "하피랜드",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "1ea31697-bada-41ba-92bd-8009dfe4c39e",
+   "slug": "포천-마이애니멀스토리",
+   "name": "포천 마이애니멀스토리",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "8f18d773-6031-46b7-9ba8-59abe02b3caa",
+   "slug": "주렁주렁-실내-동물원",
+   "name": "주렁주렁 실내 동물원",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "fb9159d4-cc5a-400c-bdf8-92aaf78e5386",
+   "slug": "광주-우치공원-동물원",
+   "name": "광주 우치공원 동물원",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "4b339c67-8e4f-47a1-84a5-8860f02e24f3",
+   "slug": "울산대공원",
+   "name": "울산대공원",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "842dfaa3-306f-4046-a413-a8c5fe942ba3",
+   "slug": "아쿠아플라넷",
+   "name": "아쿠아플라넷",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "fdeef96b-6119-4cf5-b8e6-d26b8d2b28ae",
+   "slug": "네이버-예약",
+   "name": "네이버 예약",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14",
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "658cc648-e065-40c5-999f-a4c3a97ec5c5",
+   "slug": "신비동물원-가평점",
+   "name": "신비동물원 가평점",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "69490649-f34b-4d50-bae9-e8b2810e2608",
+   "slug": "곰꼬마",
+   "name": "곰꼬마",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "39254663-22f0-4e87-ac43-668b727ba263",
+   "slug": "테이블에이-실내-동물원",
+   "name": "테이블에이 실내 동물원",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "79ac7ffe-1f19-4540-bbcc-55bd77391c9b",
+   "slug": "국립해양과학관",
+   "name": "국립해양과학관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0fb94dec-6060-4188-846d-996993748cd9",
+   "slug": "gongju-south-korea",
+   "name": "Gongju, South Korea",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "f5f12055-dfc1-4730-bb76-a973dc0d51cc",
+   "slug": "서울역사박물관-어린이박물관",
+   "name": "서울역사박물관 어린이박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "42a7911c-6bd8-40d6-bd24-ddb5b7e2b81d",
+   "slug": "경주",
+   "name": "경주",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "eaf1c7cb-42fe-4528-99f0-dcf2f946bd97",
+   "slug": "롯데월드-민속박물관",
+   "name": "롯데월드 민속박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "29bcef92-a430-46cc-a046-9857d74d029f",
+   "slug": "한성백제박물관",
+   "name": "한성백제박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "cultural-best-general-8",
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "493f96c9-3f03-407b-9bee-f1ad125f0883",
+   "slug": "강화자연사박물관",
+   "name": "강화자연사박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "28809728-d757-46f9-a35a-eafe150f9d94",
+   "slug": "쥬라리움-청라점",
+   "name": "쥬라리움 청라점",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-10",
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "507ec160-5a5e-41db-98f7-480b7ea9ac15",
+   "slug": "스몹-고양-스포츠몬스터",
+   "name": "스몹 고양 스포츠몬스터",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "c6607c4f-468a-4f1a-b399-8db0ea2ba0a3",
+   "slug": "쥬라리움-금천점",
+   "name": "쥬라리움 금천점",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "488d1a1d-620f-49d3-ae9d-fab5e40f4349",
+   "slug": "달성공원-동물원",
+   "name": "달성공원 동물원",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "6207d461-59e1-47a6-b93b-4b7ab32d0f4f",
+   "slug": "용인-농도원목장",
+   "name": "용인 농도원목장",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "031bd983-ed6f-475e-aaa0-be29de0bb45f",
+   "slug": "청주동물원",
+   "name": "청주동물원",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "9dbfe7af-17e7-4c0e-876c-4dd67fdf81fe",
+   "slug": "서울시립과학관",
+   "name": "서울시립과학관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "317739b7-a0cf-49d1-a2da-fe86b1aa608a",
+   "slug": "목포자연사박물관",
+   "name": "목포자연사박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "educational-attractions-families-ko",
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "039ada55-8f30-4a29-a03f-13dafbfd2098",
+   "slug": "서울우리소리박물관",
+   "name": "서울우리소리박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "56f0b132-8860-4e52-9168-1aa0e3fceeff",
+   "slug": "철도박물관",
+   "name": "철도박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "6c29df98-8242-4b0e-950f-c6d1b483b64b",
+   "slug": "전통술-박물관-산사원",
+   "name": "전통술 박물관 산사원",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "b19bd8cc-7ed9-4ae0-a96f-d248c906480c",
+   "slug": "옐로우지브라-킨텍스곤충박물관",
+   "name": "옐로우지브라 킨텍스곤충박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "573c3ad3-003a-4e7f-8dec-6dc22c84c5fd",
+   "slug": "시흥오이도박물관",
+   "name": "시흥오이도박물관",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "5c4630cf-68af-49d8-a103-48ee0b624c05",
+   "slug": "인스파이어-스플래시-베이",
+   "name": "인스파이어 스플래시 베이",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "b5923a57-c32e-4c6d-b6d0-4d06c9e3fb8e",
+   "slug": "고성-소노캄-델피노-오션플레이",
+   "name": "고성 소노캄 델피노 오션플레이",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 2,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "58987e5a-2e8c-482d-b036-2e9ba8d8968b",
+   "slug": "양평-양떼목장",
+   "name": "양평 양떼목장",
+   "answers": 2,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "3263e1cf-cb56-4dc6-9cfd-430c2e3aa706",
+   "slug": "애니멀클럽-수지점",
+   "name": "애니멀클럽 수지점",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "2d0fba5e-2e86-4f54-8de3-559a6951475a",
+   "slug": "봉산동-애니멀스타",
+   "name": "봉산동 애니멀스타",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "9d345b10-e887-4108-aa12-2cc9c796afb6",
+   "slug": "평택-애니멀클럽",
+   "name": "평택 애니멀클럽",
+   "answers": 2,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "6e159148-1086-4bbf-b821-e89a55989d26",
+   "slug": "국립광주과학관",
+   "name": "국립광주과학관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a328729e-4d6e-4578-9208-fa9b1c69ee1c",
+   "slug": "시화호",
+   "name": "시화호",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "8fbbf451-2e27-49d1-a03a-89cfd292afe2",
+   "slug": "무창포",
+   "name": "무창포",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a41e793d-a48b-4200-a70f-4172f70f00ab",
+   "slug": "광릉수목원",
+   "name": "광릉수목원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9dc50e68-bcf3-4cc3-9651-a7083f9ddc01",
+   "slug": "경남-고성-공룡엑스포",
+   "name": "경남 고성 공룡엑스포",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "d60e41a7-a869-4f42-9cdb-e0f44f1f592f",
+   "slug": "천마총",
+   "name": "천마총",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "14e6fede-56cd-473e-9eaf-9174f419bc61",
+   "slug": "상하농원-농촌-체험-공간",
+   "name": "상하농원 (농촌 체험 공간)",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "5280f761-20ec-484b-b203-7f559081cf6b",
+   "slug": "국립인천해양박물관",
+   "name": "국립인천해양박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "f3f965e7-4daf-4fa0-8cde-64a0340cc278",
+   "slug": "서울생활사박물관",
+   "name": "서울생활사박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "74137c07-83ff-472d-bb81-a705b31d1355",
+   "slug": "해피애니멀",
+   "name": "해피애니멀",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "597ec310-753e-40af-aaf6-403229f5f3d1",
+   "slug": "꽃우물-블루베리-농장",
+   "name": "꽃우물 블루베리 농장",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "6b6d8fbf-5b97-4ec3-a04d-72a2ca993240",
+   "slug": "타조마을",
+   "name": "타조마을",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0cf7b39d-a73b-444f-bbcc-7c5ca63b0b7d",
+   "slug": "희가든-가든피크닉",
+   "name": "희가든 가든피크닉",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "63aab24d-037f-4e74-9db9-b4e2e29a7c5c",
+   "slug": "벼꽃피는마을",
+   "name": "벼꽃피는마을",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ea522756-0b1c-4eb4-bcb6-d39813859678",
+   "slug": "광명동굴",
+   "name": "광명동굴",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "34c31a4a-4c45-4199-a04c-9a175f4f870b",
+   "slug": "국립산림치유원",
+   "name": "국립산림치유원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "7c417a59-1d4b-4c0b-a0e4-34c4f87d7da4",
+   "slug": "국립김해박물관",
+   "name": "국립김해박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "b2eac015-d8ff-4b04-9793-a324198de822",
+   "slug": "영화체험박물관",
+   "name": "영화체험박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "1b902021-8543-4f62-9cc4-08c0a35056d3",
+   "slug": "유엔평화기념관",
+   "name": "유엔평화기념관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "bc1d7c95-8bfb-4a6a-8431-c7aa22946acb",
+   "slug": "근대역사박물관",
+   "name": "근대역사박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "c86e6b11-9bca-4cbd-a828-571eb9d8d78d",
+   "slug": "거제-씨월드",
+   "name": "거제 씨월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "409671da-ae88-4bcf-b0bc-eaf3d00c6ed0",
+   "slug": "마산로봇랜드",
+   "name": "마산로봇랜드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "fe64849a-bce5-482c-a75e-6d9f62aa030d",
+   "slug": "이탈리아마을-피노키오와-다빈치",
+   "name": "이탈리아마을 피노키오와 다빈치",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "1a0aa83d-2531-4f12-8fa9-d2a29a57241d",
+   "slug": "합천영상테마파크",
+   "name": "합천영상테마파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "4867a1c4-04d0-4d11-a494-662058560cc8",
+   "slug": "천안-소노벨-오션어드벤처",
+   "name": "천안 소노벨 오션어드벤처",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "ea26bfdf-f06d-412a-974e-78153adb6860",
+   "slug": "롯데리조트부여-아쿠아가든",
+   "name": "롯데리조트부여 아쿠아가든",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "96ebb0f0-548f-44e9-846c-e40e243bd238",
+   "slug": "아산-파라다이스-스파-도고",
+   "name": "아산 파라다이스 스파 도고",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "d0b2e638-5b1c-4007-9dfa-3e0555a2b69b",
+   "slug": "송파파크하비오워터킹덤",
+   "name": "송파파크하비오워터킹덤",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "056ea5cf-c665-4011-9e1e-9591d1025301",
+   "slug": "씨랄라워터파크-찜질방",
+   "name": "씨랄라워터파크&찜질방",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "f2e8eae5-54ed-4b94-b7e0-5fd21339ff0c",
+   "slug": "빈원더스",
+   "name": "빈원더스",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "783dc768-682c-47ba-bfe4-906a2a13ef97",
+   "slug": "혼똔섬-워터파크",
+   "name": "혼똔섬 워터파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "4d4b9306-188d-4e65-ab14-4f7f703d295f",
+   "slug": "아산-스파비스",
+   "name": "아산 스파비스",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "31f5e2f5-a60c-4683-b975-e7734dd3ac8c",
+   "slug": "대전-엑스포-아쿠아리움",
+   "name": "대전 엑스포 아쿠아리움",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "41fefd19-fc23-4df0-bfcb-f3435e9ebb10",
+   "slug": "웅진플레이도시-아쿠아리움",
+   "name": "웅진플레이도시 아쿠아리움",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "075077bb-fd00-42f7-a6a7-033c3322ae48",
+   "slug": "이안숲속어린이동물원",
+   "name": "이안숲속어린이동물원",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "e2e9d11f-b3ee-43db-ad96-8a814502cfb3",
+   "slug": "원주-자연생태원",
+   "name": "원주 자연생태원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "02aa6ea7-7b19-4d66-bc73-a0876f69bdc8",
+   "slug": "부여",
+   "name": "부여",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "b6f614cb-7524-4a55-9c30-9dc50eef08ab",
+   "slug": "평창",
+   "name": "평창",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "b2bc7976-9ff8-43b3-9e2d-f382cc1fa302",
+   "slug": "국립경주박물관-어린이박물관",
+   "name": "국립경주박물관 어린이박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "fc29d2a8-ad0a-4aca-9e0a-e5bb643e3ee7",
+   "slug": "에디슨-과학-박물관",
+   "name": "에디슨 과학 박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0756244f-aa40-4389-9641-d071a3a8385a",
+   "slug": "공주한옥마을",
+   "name": "공주한옥마을",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "5e18c119-c5af-452a-9feb-63dc792afd23",
+   "slug": "공산성",
+   "name": "공산성",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "170e6666-e9e8-43dd-a1c9-8155cefd4ebf",
+   "slug": "송산리-고분군",
+   "name": "송산리 고분군",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "37a30200-bbdc-49fc-9c03-d82e6899f559",
+   "slug": "오죽헌",
+   "name": "오죽헌",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "384c548e-d041-4b7a-baa5-c77e39d4c819",
+   "slug": "부여기와마을",
+   "name": "부여기와마을",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "ef4f80a1-1d97-4d7f-8ecb-03822602aa62",
+   "slug": "드림하우스-체험-학습장",
+   "name": "드림하우스 (체험 학습장)",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "b01207b8-fca9-4e51-88c4-9ab44aaa783a",
+   "slug": "예향교육농장",
+   "name": "예향교육농장",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "e9988f8a-2cbc-4910-badd-45cad6952e39",
+   "slug": "꿈에그린정원",
+   "name": "꿈에그린정원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a3041be4-e89f-4d3e-8395-dc67513694a4",
+   "slug": "국립대구기상과학관",
+   "name": "국립대구기상과학관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "c67362d5-0c46-4769-a5ee-0484034c2577",
+   "slug": "국립강원전문과학관",
+   "name": "국립강원전문과학관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "95271250-2bc6-4f3f-b125-c9d462045bb0",
+   "slug": "경기도자박물관",
+   "name": "경기도자박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "10bb833c-324f-4e38-978d-2df5491ada7a",
+   "slug": "한국잡월드",
+   "name": "한국잡월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "9808c847-778a-4d0a-926a-21caa4c7ff4b",
+   "slug": "교촌마을",
+   "name": "교촌마을",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "432b5cf6-492c-45c9-bf18-851b42b36867",
+   "slug": "사파리-월드",
+   "name": "사파리 월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "b2c1a2b9-1078-4308-87f7-8442bc4c7412",
+   "slug": "판다월드",
+   "name": "판다월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "d601a158-af33-4509-b316-5298c9cbfcb0",
+   "slug": "용인자연휴양림",
+   "name": "용인자연휴양림",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "091f3d55-330a-466a-96dc-1d54df19f951",
+   "slug": "화담숲",
+   "name": "화담숲",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "28870a49-84a4-47a5-a2af-e9b6cf1a0561",
+   "slug": "인천시립박물관",
+   "name": "인천시립박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "65a8b7fe-ea5f-4bf7-87b3-06c5a5de431f",
+   "slug": "경북산림과학박물관",
+   "name": "경북산림과학박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "02ea0072-d1ad-4c94-8d26-f5975fe85726",
+   "slug": "부산-119안전체험관",
+   "name": "부산 119안전체험관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "ecb9d482-922f-4b29-a95b-93c8d68ebc46",
+   "slug": "롯데월드",
+   "name": "롯데월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "32240a7d-4557-4b3c-8592-d7fa04d58aaa",
+   "slug": "씨랄라",
+   "name": "씨랄라",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "8acd7fb7-471d-421d-ba3e-c00614a117f3",
+   "slug": "여수-디오션-리조트-워터파크",
+   "name": "여수 디오션 리조트 워터파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "1f9ce815-d4fa-42e7-9c40-c38d3dbe8979",
+   "slug": "경주-캘리포니아비치",
+   "name": "경주 캘리포니아비치",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "0a483664-35ff-4167-aab1-d3ab2a0d49a3",
+   "slug": "하이원-워터월드",
+   "name": "하이원 워터월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "044a403c-7cde-4e11-b7a0-e52bd6fba63a",
+   "slug": "송파-워터킹덤",
+   "name": "송파 워터킹덤",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "2226bed8-37b1-487f-83f3-5ab6b502ff7c",
+   "slug": "덕구온천스파월드",
+   "name": "덕구온천스파월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "d4f95c36-be3f-4d14-8c0e-52686c048f21",
+   "slug": "오사카-가이유칸",
+   "name": "오사카 가이유칸",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "9297ea77-f567-4a92-8043-93b889879843",
+   "slug": "도쿄-맥셀-아쿠아파크-시나가와",
+   "name": "도쿄 맥셀 아쿠아파크 시나가와",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "8bd53aba-83c1-485c-95e4-b9ead482082a",
+   "slug": "상하이-해양-수족관",
+   "name": "상하이 해양 수족관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "025a3694-3d64-4461-b638-8d2b40b64c08",
+   "slug": "하이창-오션파크",
+   "name": "하이창 오션파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "b96a9528-6163-40d5-9a84-48c6e41b1b03",
+   "slug": "야놀자",
+   "name": "야놀자",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "62e0d02e-b4df-4773-87c3-0129fcf6df3c",
+   "slug": "kkday",
+   "name": "KKday",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "092c42be-bcb8-4383-8929-67ccbe97d9e9",
+   "slug": "리프패럿",
+   "name": "리프패럿",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "7aed61df-2503-49a7-b1f3-9bb6b6a8be76",
+   "slug": "테이블에이-송도",
+   "name": "테이블에이 (송도)",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "fcdd1d6d-388a-403e-a5cd-308b9d5e3467",
+   "slug": "사이언스-월드",
+   "name": "사이언스 월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "954c457c-2110-477b-b19c-a9b2f8b9177e",
+   "slug": "충주-오대호아트팩토리",
+   "name": "충주 오대호아트팩토리",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "f48a1531-97de-483c-9d18-d191a11e9ed1",
+   "slug": "송파책박물관",
+   "name": "송파책박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "b8e82f6e-e3ac-492f-86b6-5b40dc352b78",
+   "slug": "국립나주박물관",
+   "name": "국립나주박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "25004004-7558-43fb-8471-6e5fd22e7983",
+   "slug": "제주박물관",
+   "name": "제주박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "7ce1d064-d0bc-4358-939b-b702ab243c2a",
+   "slug": "서소문성지역사박물관",
+   "name": "서소문성지역사박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "713c321e-dac9-4bc3-b8b6-8022c7e7ea7b",
+   "slug": "조명박물관",
+   "name": "조명박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "33072b80-4ff4-4ec4-be53-ab2b9af13f67",
+   "slug": "백제군사박물관",
+   "name": "백제군사박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "7c56e5bf-153e-4687-8b23-fb5c7106c06d",
+   "slug": "동학농민혁명박물관",
+   "name": "동학농민혁명박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "f2774d07-abfd-45c3-8d9c-e762a89afe35",
+   "slug": "경주랜드",
+   "name": "경주랜드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "2181c5fd-f6f2-4843-b1d0-c28079143071",
+   "slug": "횡성루지체험장",
+   "name": "횡성루지체험장",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "b3ede4d1-1f99-4c94-85be-6f3566c9ef27",
+   "slug": "제주-신화월드-테마파크",
+   "name": "제주 신화월드 테마파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "a61ae9e6-dd89-4618-973e-ca39cce30c27",
+   "slug": "뽀로로앤타요-테마파크",
+   "name": "뽀로로앤타요 테마파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "03f2d74b-5808-493b-a0ea-0010b1ac16ea",
+   "slug": "제주-테마파크-툰",
+   "name": "제주 테마파크 툰",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "f8d7cf1d-e6e5-401c-a026-4ab32636f37e",
+   "slug": "경주-뽀로로-아쿠아빌리지",
+   "name": "경주 뽀로로 아쿠아빌리지",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "2206612b-dfe9-4acb-84fc-0ee9be667773",
+   "slug": "경주-블루원-워터파크",
+   "name": "경주 블루원 워터파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "fb35d805-537e-419b-a437-f03d58d2f520",
+   "slug": "씨랄라-워터파크",
+   "name": "씨랄라 워터파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "05eddc7c-c186-402b-9b0f-8f31e6dc1a41",
+   "slug": "소노호텔앤리조트-앱",
+   "name": "소노호텔앤리조트 앱",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "90010550-c985-4ece-bf97-30cdc1ac3612",
+   "slug": "아쿠아플라넷-63",
+   "name": "아쿠아플라넷 63",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "680eea58-c79b-4d30-8121-de884550296a",
+   "slug": "울진-아쿠아리움",
+   "name": "울진 아쿠아리움",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "005abe5b-53a2-4839-8444-e2576d435fa0",
+   "slug": "다누리아쿠아리움",
+   "name": "다누리아쿠아리움",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "f3e29b17-0165-4049-978d-548dd6e31f52",
+   "slug": "씨라이프-코엑스",
+   "name": "씨라이프 코엑스",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "8bd00e2f-0f4d-4279-827d-51af26512233",
+   "slug": "서울랜드-동물원",
+   "name": "서울랜드 동물원",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "bd13170e-2d46-43cb-a513-f9eb87d78b33",
+   "slug": "경기-광주-화담숲",
+   "name": "경기 광주 화담숲",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "c0341ffb-6854-45e4-9b8d-368777a33ad4",
+   "slug": "이월드-버드파크",
+   "name": "이월드 버드파크",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "64d3cd5e-4661-421c-80fe-2bb854d71010",
+   "slug": "쥬쥬랜드",
+   "name": "쥬쥬랜드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "9b73cac7-3a65-4bb3-8df0-92c9b99b4d7d",
+   "slug": "고양-테마파크쥬쥬",
+   "name": "고양 테마파크쥬쥬",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "c6240530-3d45-4e1c-9103-769d91dfd8f9",
+   "slug": "테마파크-쥬쥬-실내동물원",
+   "name": "테마파크 쥬쥬 실내동물원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "57ed34a1-1d10-4290-82f8-789ccc132b55",
+   "slug": "쥬벅스-동물체험",
+   "name": "쥬벅스 동물체험",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "9e7fbe43-2303-4246-96ce-25b0ad577fe1",
+   "slug": "파주-쥬라리움-파주점",
+   "name": "파주 쥬라리움 파주점",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "fde8b4cd-5663-4bdf-aec9-262f9dba55d9",
+   "slug": "서울숲-사슴방사장",
+   "name": "서울숲 사슴방사장",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "b671b8e6-5759-42b8-837d-1a83eda7557b",
+   "slug": "상상양떼목장-편백숲",
+   "name": "상상양떼목장&편백숲",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "98d3c7b9-6c35-4521-8c16-34e365fa6b78",
+   "slug": "제주-곶자왈",
+   "name": "제주 곶자왈",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "43d27af0-762b-4705-a0b5-559467f8c01d",
+   "slug": "한라산",
+   "name": "한라산",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "4d5becfd-a250-4da6-b5e3-d23c4f1b3a17",
+   "slug": "창경궁",
+   "name": "창경궁",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "19a75549-1c06-494e-a865-3774021aec6f",
+   "slug": "백남준아트센터",
+   "name": "백남준아트센터",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "a10cc28e-c6c0-4bc5-8f04-8d4f3c50fc92",
+   "slug": "서울문화예술교육센터-양천",
+   "name": "서울문화예술교육센터 양천",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "deec42dd-8e69-4d0c-ae5f-fded8dab5a3b",
+   "slug": "국립생태원-에코플랫폼-서울",
+   "name": "국립생태원 에코플랫폼 서울",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "b1a4cf9d-0755-45f0-94b1-7985d299abb1",
+   "slug": "국립중앙과학관-어린이-과학-체험관",
+   "name": "국립중앙과학관 어린이 과학 체험관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0f6d00c0-2076-4549-8a15-23969d1d3469",
+   "slug": "세미원",
+   "name": "세미원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "6e7a7326-983e-4f0b-8e4a-b6b7951c5116",
+   "slug": "호치민-시립-박물관",
+   "name": "호치민 시립 박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "0ae5e804-4997-448d-a90d-f3fea27f93f7",
+   "slug": "독립궁",
+   "name": "독립궁",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "educational-attractions-families-ko"
+   ]
+  },
+  {
+   "id": "61ff54cf-3152-4e45-b2d8-bf6c45f4e643",
+   "slug": "오디움-서울-오디오-박물관",
+   "name": "오디움 (서울 오디오 박물관)",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "a97c6807-6c07-4d8c-921e-44ed3d2a4bfe",
+   "slug": "국립민속박물관-파주",
+   "name": "국립민속박물관 파주",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "df85a62d-3a81-42dc-a8f9-2cd2c82aed3e",
+   "slug": "국립농업박물관",
+   "name": "국립농업박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "47084915-e85d-4e47-a5ad-9ebf38c64b69",
+   "slug": "국립진주박물관",
+   "name": "국립진주박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "26a1643f-6f7e-4e97-bb35-bb2dff2b3bd5",
+   "slug": "인천어린이박물관",
+   "name": "인천어린이박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "71ce7052-5089-4307-ac6f-74f84c25d2ea",
+   "slug": "양평친환경농업박물관",
+   "name": "양평친환경농업박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "cultural-best-general-8"
+   ]
+  },
+  {
+   "id": "1efd5619-473a-4041-843b-39e4eded6df4",
+   "slug": "인천로봇랜드",
+   "name": "인천로봇랜드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "36e26802-7042-456a-808a-e2787cb01222",
+   "slug": "통도환타지아",
+   "name": "통도환타지아",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "2018dc0d-068f-4b5b-bb5c-e3dfb9035f9c",
+   "slug": "월미테마파크",
+   "name": "월미테마파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "7d898c16-7bc2-4dff-a46a-e4dd9dd55438",
+   "slug": "루덴시아",
+   "name": "루덴시아",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "cf37f9db-27ba-4356-9293-1ea9b3efc30d",
+   "slug": "제주-신화월드",
+   "name": "제주 신화월드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "a15dc256-1bf6-4165-828e-8c039bb1608c",
+   "slug": "뽀로로앤타요테마파크-월미도점",
+   "name": "뽀로로앤타요테마파크 월미도점",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "8cbcd488-2a05-44dd-af91-bf06d5bc5191",
+   "slug": "합천대장경테마파크",
+   "name": "합천대장경테마파크",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-10"
+   ]
+  },
+  {
+   "id": "fbe72bce-2a66-4116-9494-e1e26c0270d5",
+   "slug": "씨메르",
+   "name": "씨메르",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-12"
+   ]
+  },
+  {
+   "id": "e5293c50-442a-4231-994d-54af32c4b1dc",
+   "slug": "더샵갤러리",
+   "name": "더샵갤러리",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "bc8b1ec5-5a6b-48ce-8cac-5afe2e189132",
+   "slug": "서프라이드",
+   "name": "서프라이드",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "7c0f49b6-fbf2-4439-8a99-e40d2c236ed6",
+   "slug": "그라운드시소-한남",
+   "name": "그라운드시소 한남",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "c023cfc4-3e89-4127-b1a4-83af35a0b334",
+   "slug": "티보-에렘-어느-마법-같은-하루",
+   "name": "〈티보 에렘 : 어느 마법 같은 하루〉",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "75d63aba-78f2-4be2-a0a0-085f8e99188d",
+   "slug": "그라운드시소-센트럴",
+   "name": "그라운드시소 센트럴",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "97db94dd-7e59-4a1f-be05-b340cb9a47d4",
+   "slug": "표기식-사진전",
+   "name": "표기식 사진전",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "b8b97bdd-999e-4834-8bbb-e69128e39bcc",
+   "slug": "피크닉-서울-전시공간",
+   "name": "피크닉 (서울 전시공간)",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "05767e8d-fee0-4a24-b8ab-23a9937f5113",
+   "slug": "세종문화회관",
+   "name": "세종문화회관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "84dbeef7-8cf8-4d5d-b8a0-3dbf664cbb43",
+   "slug": "마이아트뮤지엄-원그로브점",
+   "name": "마이아트뮤지엄 원그로브점",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "7daf78d0-5f8a-459d-a7e5-1c05655977bd",
+   "slug": "띠아트뮤지엄-홍대",
+   "name": "띠아트뮤지엄 홍대",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "5fccf060-2044-433c-9241-c68b3284a936",
+   "slug": "신세계본점-더-헤리티지-4f-뮤지엄",
+   "name": "신세계본점 더 헤리티지 4F 뮤지엄",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "8de2090b-dc40-4448-b644-02fb4181a778",
+   "slug": "예술의전당-서울서예박물관",
+   "name": "예술의전당 서울서예박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "5facaa73-715f-4c33-b60c-15004e1e548b",
+   "slug": "서도호-개인전",
+   "name": "서도호 개인전",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "a1d3f3cc-9cbe-4931-8d32-0f3d74f26ff9",
+   "slug": "천년의-봉인을-열다-국립중앙박물관",
+   "name": "《천년의 봉인을 열다》 — 국립중앙박물관",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "e7676347-8312-4b69-bb4f-5b310b50362a",
+   "slug": "에퀴녹스-추분-춘분",
+   "name": "에퀴녹스: 추분_춘분",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-13"
+   ]
+  },
+  {
+   "id": "5c3a154c-11c3-44a3-ad7d-8049ba33a779",
+   "slug": "쥬라리움",
+   "name": "쥬라리움",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "d656aa26-b301-4246-901f-9fd03cbfc371",
+   "slug": "오마이주",
+   "name": "오마이주",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "cda9e586-78e3-4505-9e07-ae5f1a0fbf08",
+   "slug": "파주-나눔농장",
+   "name": "파주 나눔농장",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "4419d604-9de5-4913-8c39-601de07debb4",
+   "slug": "헬로우쥬-동물원",
+   "name": "헬로우쥬 동물원",
+   "answers": 1,
+   "toiletAnswers": 1,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "e9720911-b4bc-4e97-b19c-a3bf7654d189",
+   "slug": "구미-쥬쥬동산",
+   "name": "구미 쥬쥬동산",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "de916e31-be85-446f-923f-52f7780b3a1f",
+   "slug": "와글와글-동물원",
+   "name": "와글와글 동물원",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  },
+  {
+   "id": "41bd6718-b751-4ac2-9c41-254ff3f95787",
+   "slug": "주렁주렁-동물원-경주점",
+   "name": "주렁주렁 동물원 경주점",
+   "answers": 1,
+   "toiletAnswers": 0,
+   "models": 1,
+   "questions": [
+    "entertainment-best-general-14"
+   ]
+  }
+ ]
+}

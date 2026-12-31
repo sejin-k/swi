@@ -1,0 +1,31 @@
+name: pages
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 21 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm test
+      - name: 새 주 측정 읽기
+        if: github.event_name != 'push'
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then echo "키가 없어 건너뜁니다"; exit 0; fi
+          npm run refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data && (git diff --cached --quiet || (git commit -m "새 주 측정 반영" && git push))
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

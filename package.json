@@ -1,0 +1,10 @@
+{
+ "name": "swi",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "test": "node --test",
+  "build": "node src/build.mjs",
+  "refresh": "node src/refresh.mjs"
+ }
+}

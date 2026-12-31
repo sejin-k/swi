@@ -1,0 +1,49 @@
+import { mkdir, readFile, writeFile, rm, copyFile, access } from 'node:fs/promises';
+import { plan, meters } from './plan.mjs';
+const BASE = process.env.SITE_URL ?? 'https://sejin-k.github.io/swi/';
+const d = JSON.parse(await readFile('data/data.json', 'utf8')), all = JSON.parse(await readFile('data/toilets.json', 'utf8'));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const json = x => JSON.stringify(x).replace(/</g, '\\u003c');
+const logic = (await readFile('src/plan.mjs', 'utf8')).replace(/^export /gm, ''), css = await readFile('src/style.css', 'utf8'), app = await readFile('src/app.js', 'utf8');
+const kor = w => { const [y, m, x] = w.split('-').map(Number); return `${y}년 ${m}월 ${x}일 주`; };
+const gen = (path, text) => `<a href="https://www.genrank.com/ko-kr/${path}">${esc(text)}</a>`;
+const has = async f => access(f).then(() => true, () => false);
+
+async function page(p, home) {
+  const root = home ? './' : '../../', url = home ? BASE : `${BASE}p/${encodeURIComponent(p.slug)}/`;
+  const near = all.filter(t => meters(p, t) < 2500), first = plan(p, near, { now: null, limit: 3 });
+  const title = home ? '쉬! 아이 걸음으로 제때 닿는 화장실' : `${p.name} 화장실, 아이 걸음으로 몇 분? | 쉬!`;
+  const desc = home ? `아이가 “쉬 마려워!” 할 때, 지도에서 아이를 옮기면 가장 가까운 화장실까지 발자국이 이어집니다. 경기도 공중·개방화장실 ${d.total.toLocaleString('ko-KR')}곳.`
+    : `${p.name} 근처 공중·개방화장실 ${p.near}곳에서 아이 걸음으로 가장 가까운 곳을 찾습니다. 어린이 변기와 기저귀교환대도 표시합니다.`;
+  const og = await has(`og/${home ? 'home' : p.slug}.png`) ? `${BASE}og/${encodeURIComponent(home ? 'home' : p.slug)}.png` : null;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffcf24'/%3E%3Ccircle cx='5' cy='3' r='1.3' fill='%2314342b'/%3E%3Cpath d='M5 4.5v2M3 5.4l2-.6 2 .6M3.6 8.6 5 6.5l1.4 2.1' stroke='%2314342b' fill='none'/%3E%3C/svg%3E"><style>${css}</style></head><body><main>
+<p class="say">“쉬 마려워!”</p><h1>${home ? '아이를 옮기면<br>화장실까지 발자국이 나요' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
+<p id="status" role="status">${first[0] ? `${esc(first[0].name)}, 아이 걸음 약 ${first[0].min}분` : '가까운 화장실이 자료에 없습니다.'}</p>
+<svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자</p>
+<div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
+<label for="hold">아이가 참을 수 있는 시간 <output id="holdv">5분</output></label><input id="hold" type="range" min="2" max="15" value="5">
+<ol id="list">${first.map(t => `<li>${esc(t.name)}, 아이 걸음 약 ${t.min}분</li>`).join('')}</ol>
+<section id="placeinfo"><h2>AI는 화장실을 말하지 않았습니다</h2>
+<p class="fact">${p.answers >= 5 ? `${esc(p.name)} 이름이 나온 AI 답 ${p.answers}개 가운데 화장실을 말한 답은 ${p.said}개입니다.` : `${esc(p.name)} 등 경기도에서 갈 만한 ${d.places.length}곳의 이름이 나온 AI 답 ${d.recs}개 가운데 화장실을 말한 답은 ${d.recSaid}개입니다.`} 이 자리에서 2.5km 안에는 공중·개방화장실 ${p.near}곳이 있습니다.</p>
+<p class="src">출처: GenRank.com ${gen(`e/${encodeURIComponent(p.slug)}`, p.name)}, ${kor(p.week)} 측정. 물은 질문: ${p.questions.map(q => gen(`q/${encodeURIComponent(q.slug)}`, q.text)).join(' / ')}</p></section>
+<section><h2>아이와 갈 곳을 물어도 마찬가지</h2><p class="fact">동물원, 아쿠아리움, 테마파크, 워터파크, 박물관을 물은 AI 답 ${d.family.answers}개 중 화장실, 수유실, 기저귀 교환을 말한 답은 ${d.family.mentions}개입니다.</p>
+<p class="src">출처: GenRank.com ${gen('c/places-entertainment', '엔터테인먼트 시설')}, ${gen('c/places-cultural', '박물관 및 문화 명소')}, ${kor(d.family.weeks[0])}부터 ${kor(d.family.weeks.at(-1))}까지.</p></section>
+<h2>다른 곳 보기</h2><select id="place" aria-label="장소">${d.places.map(x => `<option value="${esc(x.slug)}"${x === p ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+<ul class="all">${d.places.map(x => `<li><a href="${root}p/${encodeURIComponent(x.slug)}/">${esc(x.name)}</a></li>`).join('')}</ul>
+<p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 휴대폰 밖으로 보내지 않습니다.</p>
+<p class="note">화장실: <a href="https://data.gg.go.kr/">경기데이터드림</a> 공중화장실 현황(제공표준). 유료 시설 안쪽 화장실은 빠져 있을 수 있습니다. 지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자.</p>
+</main><script type="module">const ROOT=${json(root)},DATA=${json({ place: { lat: p.lat, lng: p.lng }, toilets: near })};
+${logic}
+${app}</script></body></html>`;
+}
+await rm('dist', { recursive: true, force: true }); await mkdir('dist/og', { recursive: true });
+const home = d.places.find(p => p.slug === '수원화성'); await writeFile('dist/index.html', await page(home, true));
+for (const p of d.places) { await mkdir(`dist/p/${p.slug}`, { recursive: true }); await writeFile(`dist/p/${p.slug}/index.html`, await page(p, false)); if (await has(`og/${p.slug}.png`)) await copyFile(`og/${p.slug}.png`, `dist/og/${p.slug}.png`); }
+if (await has('og/home.png')) await copyFile('og/home.png', 'dist/og/home.png');
+await copyFile('data/toilets.json', 'dist/toilets.json'); await writeFile('dist/.nojekyll', '');
+await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...d.places.map(p => `p/${encodeURIComponent(p.slug)}/`)].map(u => `<url><loc>${BASE}${u}</loc></url>`).join('')}</urlset>`);
+console.log(`${d.places.length + 1}쪽을 만들었습니다.`);
