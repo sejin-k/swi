@@ -1,8 +1,9 @@
 // 내려받은 원자료를 화면용 data/data.json, data/toilets.json으로 바꾼다.
 import { readFile, writeFile } from 'node:fs/promises';
-import { meters } from './plan.mjs';
+import { meters, gap } from './plan.mjs';
 import { TOILET } from './genrank.mjs';
 
+const HOLDS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 export function parseCsv(t) {
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < t.length; i++) { const c = t[i];
@@ -34,13 +35,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     let answers = 0, said = 0; const qs = new Map();
     for (const q of res) for (const r of q.responses) if (r.status === 'ok' && r.entities?.some(e => e.slug === c.slug)) { answers++; if (TOILET.test(r.response_text)) said++; qs.set(q.question.slug, q.question.text); }
     if (!answers) { console.log('GenRank 답 없음, 제외:', c.name); continue; }
-    places.push({ slug: c.slug, name: c.name, lat, lng, own: own.length, near: near.length, answers, said, questions: [...qs].slice(0, 3).map(([slug, text]) => ({ slug, text })), week: res[0].week_start });
+    places.push({ slug: c.slug, name: c.name, lat, lng, own: own.length, near: near.length, gaps: Object.fromEntries(HOLDS.map(h => [h, gap({ lat, lng }, near, h)])), answers, said, questions: [...qs].slice(0, 3).map(([slug, text]) => ({ slug, text })), week: res[0].week_start });
     console.log(c.name, `자기 화장실 ${own.length}, 2.5km 안 ${near.length}, AI 답 ${answers}, 화장실 언급 ${said} |`, own.slice(0, 3).map(t => t.name).join(', '));
   }
   const slugs = new Set(places.map(p => p.slug)); let recs = 0, recSaid = 0; // 여러 곳을 추천한 답도 한 번만 센다
   for (const q of res) for (const r of q.responses) if (r.status === 'ok' && r.entities?.some(e => slugs.has(e.slug))) { recs++; if (TOILET.test(r.response_text)) recSaid++; }
   console.log(`이 장소들을 추천한 답 ${recs}개, 그중 화장실 언급 ${recSaid}개`);
+  // 질문마다, 답에 나온 장소와 그 장소를 말한 답의 수
+  const questions = res.map(q => { const ok = q.responses.filter(r => r.status === 'ok');
+    return { slug: q.question.slug, text: q.question.text, answers: ok.length, said: ok.filter(r => TOILET.test(r.response_text)).length,
+      places: places.map(p => ({ slug: p.slug, answers: ok.filter(r => r.entities?.some(e => e.slug === p.slug)).length })).filter(p => p.answers) }; }).filter(q => q.places.length);
   await writeFile('data/toilets.json', JSON.stringify(all.map(({ addr, ...t }) => t)));
-  await writeFile('data/data.json', JSON.stringify({ week: res[0].week_start, family: { answers: fam.answers, mentions: fam.mentions, weeks: fam.weeks }, recs, recSaid, total: all.length, places }, null, 1));
+  await writeFile('data/data.json', JSON.stringify({ week: res[0].week_start, family: { answers: fam.answers, mentions: fam.mentions, weeks: fam.weeks }, recs, recSaid, total: all.length, places, questions }, null, 1));
   console.log(`화장실 ${all.length}곳, 장소 ${places.length}곳`);
 }

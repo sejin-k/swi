@@ -9,6 +9,22 @@ const kor = w => { const [y, m, x] = w.split('-').map(Number); return `${y}년 $
 const gen = (path, text) => `<a href="https://www.genrank.com/ko-kr/${path}">${esc(text)}</a>`;
 const has = async f => access(f).then(() => true, () => false);
 
+const H = 3, worst = Math.min(...d.places.map(p => p.gaps[H])), ranked = [...d.places].sort((a, b) => b.gaps[5] - a.gaps[5]);
+const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffcf24'/%3E%3Ccircle cx='5' cy='3' r='1.3' fill='%2314342b'/%3E%3Cpath d='M5 4.5v2M3 5.4l2-.6 2 .6M3.6 8.6 5 6.5l1.4 2.1' stroke='%2314342b' fill='none'/%3E%3C/svg%3E">`;
+const gapRows = (list, root, extra = () => '') => `<ol class="gaps">${list.map(x => `<li data-g="${Object.values(x.gaps).join()}"><a href="${root}p/${encodeURIComponent(x.slug)}/">${esc(x.name)}</a><b>${x.gaps[5]}%</b><i style="--w:${x.gaps[5]}%"></i>${extra(x)}</li>`).join('')}</ol>`;
+const GAPNOTE = '넓이는 장소 가운데에서 반경 500m를 20m 간격으로 나눠 잽니다. 물, 산, 건물 자리도 들어가고, 자료에 없는 유료 시설 안 화장실은 빠져 있습니다.';
+
+async function question(q) {
+  const url = `${BASE}q/${encodeURIComponent(q.slug)}/`, list = q.places.map(x => ({ ...d.places.find(p => p.slug === x.slug), n: x.answers })).sort((a, b) => b.n - a.n || a.gaps[5] - b.gaps[5]);
+  const title = `“${q.text}” AI가 말한 곳의 화장실 | 쉬!`, desc = `AI 답 ${q.answers}개에 나온 경기도 장소 ${list.map(x => x.name).join(', ')}. 5분 참는 아이가 화장실에 제때 못 닿는 넓이를 비교합니다.`;
+  const og = `${BASE}og/${encodeURIComponent(list[0].slug)}.png`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">${ICON}<style>${css}</style></head><body><main>
+<p class="say">AI에게 물었습니다</p><h1>${esc(q.text)}</h1>
+<p class="fact">AI 답 ${q.answers}개에 나온 경기도 장소 ${list.length}곳입니다. 화장실을 말한 답은 ${q.said}개였습니다.</p>
+<h2>5분 참는 아이가 제때 못 닿는 넓이</h2>${gapRows(list, '../../', x => `<small>AI 답 ${q.answers}개 중 ${x.n}개에 나옴. 2.5km 안 화장실 ${x.near}곳</small>`)}
+<p class="src">출처: GenRank.com ${gen(`q/${encodeURIComponent(q.slug)}`, q.text)}, ${kor(d.week)} 측정. 화장실: 경기데이터드림 공중화장실 현황.</p><p class="note">${GAPNOTE}</p>
+<h2>다른 질문</h2><ul class="qs">${d.questions.filter(x => x !== q).map(x => `<li><a href="../${encodeURIComponent(x.slug)}/">${esc(x.text)}</a></li>`).join('')}</ul><p><a class="go" href="../../">지도에서 아이 옮겨 보기</a></p></main></body></html>`;
+}
 async function page(p, home) {
   const root = home ? './' : '../../', url = home ? BASE : `${BASE}p/${encodeURIComponent(p.slug)}/`;
   const near = all.filter(t => meters(p, t) < 2500), first = plan(p, near, { now: null, limit: 3 });
@@ -19,20 +35,24 @@ async function page(p, home) {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffcf24'/%3E%3Ccircle cx='5' cy='3' r='1.3' fill='%2314342b'/%3E%3Cpath d='M5 4.5v2M3 5.4l2-.6 2 .6M3.6 8.6 5 6.5l1.4 2.1' stroke='%2314342b' fill='none'/%3E%3C/svg%3E"><style>${css}</style></head><body><main>
+${ICON}<style>${css}</style></head><body><main>
 <p class="say">“쉬 마려워!”</p><h1>${home ? '아이를 옮기면<br>화장실까지 발자국이 나요' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
 <p id="status" role="status">${first[0] ? `${esc(first[0].name)}, 아이 걸음 약 ${first[0].min}분` : '가까운 화장실이 자료에 없습니다.'}</p>
 <svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자</p>
 <div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
+<p id="legend"><i></i><span>빨간 곳에서는 5분 안에 닿는 화장실이 자료에 없습니다.</span></p>
 <label for="hold">아이가 참을 수 있는 시간 <output id="holdv">5분</output></label><input id="hold" type="range" min="2" max="15" value="5">
 <ol id="list">${first.map(t => `<li>${esc(t.name)}, 아이 걸음 약 ${t.min}분</li>`).join('')}</ol>
+<section id="diary"><h2>쉬 수첩</h2><p id="diarytext">다녀올 때마다 [쉬 했어요]를 누르면 우리 아이가 보통 얼마 만에 가는지 알려 줍니다.</p><div class="act"><button id="did" type="button">쉬 했어요</button><button id="undo" type="button" hidden>방금 기록 지우기</button></div></section>
+<section><h2>AI가 추천한 ${d.places.length}곳, <span class="holdtext">5분</span> 참는 아이가 제때 못 닿는 넓이</h2><p class="fact">3분밖에 못 참으면 ${d.places.length}곳 모두에서 반경 500m의 ${worst}% 이상이 빨간 곳입니다.</p>${gapRows(ranked, root)}
+<p class="note">위의 시간 막대를 옮기면 함께 바뀝니다. ${GAPNOTE}</p><p class="src">장소 출처: GenRank.com ${gen('c/places', '장소')}, ${kor(d.week)} AI 답.</p></section>
 <section id="placeinfo"><h2>AI는 화장실을 말하지 않았습니다</h2>
 <p class="fact">${p.answers >= 5 ? `${esc(p.name)} 이름이 나온 AI 답 ${p.answers}개 가운데 화장실을 말한 답은 ${p.said}개입니다.` : `${esc(p.name)} 등 경기도에서 갈 만한 ${d.places.length}곳의 이름이 나온 AI 답 ${d.recs}개 가운데 화장실을 말한 답은 ${d.recSaid}개입니다.`} 이 자리에서 2.5km 안에는 공중·개방화장실 ${p.near}곳이 있습니다.</p>
 <p class="src">출처: GenRank.com ${gen(`e/${encodeURIComponent(p.slug)}`, p.name)}, ${kor(p.week)} 측정. 물은 질문: ${p.questions.map(q => gen(`q/${encodeURIComponent(q.slug)}`, q.text)).join(' / ')}</p></section>
 <section><h2>아이와 갈 곳을 물어도 마찬가지</h2><p class="fact">동물원, 아쿠아리움, 테마파크, 워터파크, 박물관을 물은 AI 답 ${d.family.answers}개 중 화장실, 수유실, 기저귀 교환을 말한 답은 ${d.family.mentions}개입니다.</p>
 <p class="src">출처: GenRank.com ${gen('c/places-entertainment', '엔터테인먼트 시설')}, ${gen('c/places-cultural', '박물관 및 문화 명소')}, ${kor(d.family.weeks[0])}부터 ${kor(d.family.weeks.at(-1))}까지.</p></section>
 <h2>다른 곳 보기</h2><select id="place" aria-label="장소">${d.places.map(x => `<option value="${esc(x.slug)}"${x === p ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
-<ul class="all">${d.places.map(x => `<li><a href="${root}p/${encodeURIComponent(x.slug)}/">${esc(x.name)}</a></li>`).join('')}</ul>
+<h2>AI에게 물은 말로 찾기</h2><ul class="qs">${d.questions.map(x => `<li><a href="${root}q/${encodeURIComponent(x.slug)}/">${esc(x.text)}</a></li>`).join('')}</ul>
 <p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 휴대폰 밖으로 보내지 않습니다.</p>
 <p class="note">화장실: <a href="https://data.gg.go.kr/">경기데이터드림</a> 공중화장실 현황(제공표준). 유료 시설 안쪽 화장실은 빠져 있을 수 있습니다. 지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자.</p>
 </main><script type="module">const ROOT=${json(root)},DATA=${json({ place: { lat: p.lat, lng: p.lng }, toilets: near })};
@@ -43,7 +63,8 @@ await rm('dist', { recursive: true, force: true }); await mkdir('dist/og', { rec
 const home = d.places.find(p => p.slug === '수원화성'); await writeFile('dist/index.html', await page(home, true));
 for (const p of d.places) { await mkdir(`dist/p/${p.slug}`, { recursive: true }); await writeFile(`dist/p/${p.slug}/index.html`, await page(p, false)); if (await has(`og/${p.slug}.png`)) await copyFile(`og/${p.slug}.png`, `dist/og/${p.slug}.png`); }
 if (await has('og/home.png')) await copyFile('og/home.png', 'dist/og/home.png');
+for (const q of d.questions) { await mkdir(`dist/q/${q.slug}`, { recursive: true }); await writeFile(`dist/q/${q.slug}/index.html`, await question(q)); }
 await copyFile('data/toilets.json', 'dist/toilets.json'); await writeFile('dist/.nojekyll', '');
 await writeFile('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
-await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...d.places.map(p => `p/${encodeURIComponent(p.slug)}/`)].map(u => `<url><loc>${BASE}${u}</loc></url>`).join('')}</urlset>`);
-console.log(`${d.places.length + 1}쪽을 만들었습니다.`);
+await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...d.places.map(p => `p/${encodeURIComponent(p.slug)}/`), ...d.questions.map(q => `q/${encodeURIComponent(q.slug)}/`)].map(u => `<url><loc>${BASE}${u}</loc></url>`).join('')}</urlset>`);
+console.log(`${d.places.length + d.questions.length + 1}쪽을 만들었습니다.`);

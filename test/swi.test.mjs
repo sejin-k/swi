@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { meters, walkMinutes, isOpen, plan } from '../src/plan.mjs';
+import { meters, walkMinutes, isOpen, plan, gap, reach, rhythm } from '../src/plan.mjs';
 import { client, summarize } from '../src/genrank.mjs';
 const at = (h, m = 0) => new Date(2027, 0, 5, h, m);
 test('거리: 위도 0.01도는 약 1112m', () => assert.ok(Math.abs(meters({ lat: 37, lng: 127 }, { lat: 37.01, lng: 127 }) - 1112) < 2));
@@ -62,4 +62,16 @@ test('같은 건물의 화장실은 하나로 묶는다', () => {
   const t = name => ({ name, lat: 37.301, lng: 127, hours: '24시간' });
   const p = plan({ lat: 37.3, lng: 127 }, [t('1층'), t('2층'), { ...t('다른 곳'), lat: 37.303 }]);
   assert.deepEqual(p.map(x => [x.name, x.more]), [['1층', 1], ['다른 곳', 0]]);
+});
+test('못 닿는 넓이: 화장실이 없으면 100%, 시간이 길면 줄고, plan의 제때 판정과 같다', () => {
+  const c = { lat: 37.3, lng: 127 }, one = [{ name: 'a', lat: 37.3, lng: 127, hours: '' }];
+  assert.equal(gap(c, [], 5), 100); assert.equal(gap(c, one, 15), 0);
+  const want = 100 - (reach(5) / 500) ** 2 * 100; assert.ok(Math.abs(gap(c, one, 5) - want) <= 1);
+  for (const m of [185, 200]) assert.equal(plan({ lat: 37.3 + m / 111195, lng: 127 }, one, { hold: 5 })[0].inTime, m <= reach(5));
+});
+test('쉬 간격: 3번 모이기 전에는 말하지 않고, 밤을 넘긴 간격은 뺀다', () => {
+  const t = (d, h, m = 0) => +new Date(2027, 0, d, h, m);
+  assert.equal(rhythm([t(5, 9), t(5, 10), t(5, 11)]), null);
+  assert.deepEqual(rhythm([t(5, 9), t(5, 10), t(5, 12), t(5, 13, 30), t(6, 0, 30)]), { count: 3, every: 90 });
+  assert.equal(rhythm([t(5, 9), t(5, 9, 1), t(5, 9, 2), t(5, 9, 3)]), null);
 });

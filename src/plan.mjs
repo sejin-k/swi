@@ -45,3 +45,28 @@ export function plan(from, toilets, { hold = 5, now = new Date(), limit = 5 } = 
   }
   return out;
 }
+
+// 아이가 hold분 안에 갈 수 있는 직선거리(m). walkMinutes(m) <= hold 와 같은 조건이다.
+export const reach = hold => hold * CHILD_MPM / DETOUR;
+
+// 가운데에서 반경 radius 안을 step 간격으로 나눠, hold분 안에 닿는 화장실이 없는 자리의 비율(%)
+export function gap(center, toilets, hold, radius = 500, step = 20) {
+  const ky = 111195, kx = ky * Math.cos(center.lat * Math.PI / 180), r2 = reach(hold) ** 2;
+  const pts = toilets.map(t => [(t.lng - center.lng) * kx, (t.lat - center.lat) * ky]).filter(([x, y]) => Math.hypot(x, y) < radius + reach(hold));
+  let all = 0, red = 0;
+  for (let y = -radius; y <= radius; y += step) for (let x = -radius; x <= radius; x += step) {
+    if (x * x + y * y > radius * radius) continue;
+    all++; if (!pts.some(([a, b]) => (a - x) ** 2 + (b - y) ** 2 <= r2)) red++;
+  }
+  return Math.round(red / all * 100);
+}
+
+// 쉬 한 시각(ms)들에서 보통 간격(분)을 낸다. 같은 날 10분~6시간 간격만 보고, 3번 이상 있을 때만 말한다.
+export function rhythm(times) {
+  const s = [...times].sort((a, b) => a - b), gaps = [];
+  for (let i = 1; i < s.length; i++) { const m = (s[i] - s[i - 1]) / 60000;
+    if (m >= 10 && m <= 360 && new Date(s[i]).toDateString() === new Date(s[i - 1]).toDateString()) gaps.push(m); }
+  if (gaps.length < 3) return null;
+  gaps.sort((a, b) => a - b); const h = gaps.length >> 1;
+  return { count: gaps.length, every: Math.round(gaps.length % 2 ? gaps[h] : (gaps[h - 1] + gaps[h]) / 2) };
+}

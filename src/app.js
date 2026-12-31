@@ -3,6 +3,7 @@ const svg = (t, a, p) => { const e = document.createElementNS(NS, t); for (const
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const map = $('map'), keyOf = t => `${t.name}|${t.lat}|${t.lng}`;
 let toilets = DATA.toilets, from = { lat: DATA.place.lat, lng: DATA.place.lng }, center = { ...from }, span = 700;
+let shown = 5, origin = { ...from }, whole = true; // 화장실 목록을 받은 가운데. 목록이 화면을 다 덮을 때만 빨간 곳을 칠한다
 const today = new Date().toDateString(), lock = store.get('swi-locked', {}); let locked = new Set(lock.day === today ? lock.keys : []);
 const mx = () => 111320 * Math.cos(center.lat * Math.PI / 180);
 // 지도 타일과 같은 웹 메르카토르 좌표(0~1)를 쓴다.
@@ -21,11 +22,19 @@ const kid = svg('g', { class: 'kid', tabindex: 0, role: 'button', 'aria-label': 
 svg('circle', { class: 'halo', r: 4.6 }, kid); svg('circle', { r: 1.5, cy: -2, fill: '#14342b' }, kid); svg('path', { class: 'body', d: 'M0-.5V1.6M-2 .4 0-.2 2 .4M-1.4 3.6 0 1.6 1.4 3.6' }, kid);
 
 function draw() {
-  const hold = +$('hold').value; $('holdv').textContent = hold + '분';
+  const hold = +$('hold').value; $('holdv').textContent = hold + '분'; store.set('swi-hold', hold);
+  for (const e of document.querySelectorAll('.holdtext')) e.textContent = hold + '분';
+  if (hold !== shown) { shown = hold; const ol = document.querySelector('.gaps'), v = li => +li.dataset.g.split(',')[hold - 2];
+    for (const li of [...ol.children].sort((a, b) => v(b) - v(a))) { li.querySelector('b').textContent = v(li) + '%'; li.querySelector('i').style.setProperty('--w', v(li) + '%'); ol.append(li); } }
   const r = plan(from, toilets.filter(t => !locked.has(keyOf(t))), { hold, now: new Date(), limit: 3 }), first = r[0];
   $('status').textContent = !first ? '2km 안에 열린 화장실이 자료에 없습니다. 가까운 가게에 물어보세요.'
     : first.inTime ? `아이 걸음 ${first.min}분, ${first.name}. ${first.open ? '지금 출발하세요.' : '문이 열렸는지는 자료에 없습니다.'}` : `가장 가까운 곳도 아이 걸음 ${first.min}분입니다. 안고 가거나 가게에 물어보세요.`;
   tiles(); over.replaceChildren();
+  whole = meters(origin, center) + span * .71 + reach(hold) < 2500; if (!whole) more();
+  $('legend').lastChild.textContent = whole ? `빨간 곳에서는 ${hold}분 안에 닿는 화장실이 자료에 없습니다.` : '이 근처 화장실 목록을 받는 중입니다.';
+  if (whole) { const m = svg('mask', { id: 'far' }, over), R = reach(hold) / span * 100, now = new Date(); svg('rect', { width: 100, height: 100, fill: '#fff' }, m);
+    for (const t of toilets) { const [x, y] = xy(t); if (x > -R && x < 100 + R && y > -R && y < 100 + R && !locked.has(keyOf(t)) && isOpen(t.hours, now) !== false) svg('circle', { cx: x, cy: y, r: R }, m); }
+    svg('rect', { class: 'far', width: 100, height: 100, mask: 'url(#far)' }, over); }
   const hits = new Set(r.map(keyOf)), inView = toilets.map(t => [t, ...xy(t)]).filter(([, x, y]) => x > 0 && x < 100 && y > 0 && y < 100);
   for (const [t, x, y] of inView) if (!hits.has(keyOf(t))) svg('rect', { class: 'wc', x: x - 1.2, y: y - 1.2, width: 2.4, height: 2.4 }, over);
   const [kx, ky] = xy(from);
@@ -42,12 +51,29 @@ function draw() {
     const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text ?? ''; return e; };
     const row = el('div', 'row'); row.append(el('span', 'name', t.name), el('span', 'min', `${t.min}분`));
     const facts = [t.open ? `지금 열림 (${t.hours})` : `여는 시간 확인 안 됨${t.hours ? ` (자료에는 “${t.hours}”)` : ''}`, t.kid && '어린이 변기 있음', t.diaper && '기저귀교환대 있음', t.more && `바로 옆에 ${t.more}곳 더`, `${t.year}년 자료`].filter(Boolean).join(', ');
-    const act = el('div', 'act'), go = el('a', 'go', '길찾기'), no = el('button', '', '잠겼어요'); no.type = 'button';
+    const act = el('div', 'act'), go = el('a', 'go', '길찾기'), did = el('button', '', '쉬 했어요'), no = el('button', '', '잠겼어요'); no.type = did.type = 'button'; did.onclick = () => note(t.name);
     go.href = `https://map.kakao.com/link/to/${encodeURIComponent(t.name)},${t.lat},${t.lng}`; go.target = '_blank'; go.rel = 'noopener';
     no.onclick = () => { locked.add(keyOf(t)); store.set('swi-locked', { day: today, keys: [...locked] }); draw(); };
-    act.append(go, no); li.append(row, el('p', 'facts', facts), act); return li;
+    act.append(go, did, no); li.append(row, el('p', 'facts', facts), act); return li;
   }));
 }
+let wanted = false, listing;
+const list = () => listing ??= fetch(`${ROOT}toilets.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { listing = null; throw e; });
+async function more() { // 처음 받은 2.5km 밖으로 나가면 전체 목록에서 다시 고른다
+  if (wanted) return; wanted = true;
+  try { const all = await list(); origin = { ...center }; toilets = all.filter(t => meters(origin, t) < 2500); wanted = false; draw(); }
+  catch { $('legend').lastChild.textContent = '이 근처 화장실 목록을 받지 못했습니다. 인터넷 연결을 확인하세요.'; setTimeout(() => { wanted = false; }, 5000); }
+}
+const clock = t => new Date(t).toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' }), long = m => m < 60 ? `${m}분` : `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ''}`;
+function diary() {
+  const log = store.get('swi-log', []), last = log.at(-1); $('undo').hidden = !last || Date.now() - last.t > 600000;
+  if (!last) { $('diarytext').textContent = '다녀올 때마다 [쉬 했어요]를 누르면 우리 아이가 보통 얼마 만에 가는지 알려 줍니다.'; return; }
+  const ago = Math.floor((Date.now() - last.t) / 60000), r = rhythm(log.map(x => x.t)), same = new Date(last.t).toDateString() === new Date().toDateString();
+  $('diarytext').textContent = (same ? `마지막 쉬는 ${clock(last.t)}${last.name ? `, ${last.name}` : ''}. ${ago < 1 ? '방금 적었습니다.' : `${long(ago)} 지났습니다.`}` : '오늘은 아직 적은 것이 없습니다.')
+    + (r ? ` 우리 아이는 보통 ${long(r.every)}마다 갑니다(간격 ${r.count}번).${same ? ` 다음은 ${clock(last.t + r.every * 60000)}쯤입니다.` : ''}` : ` 지금까지 ${log.length}번 적었습니다. 같은 날 간격이 3번 모이면 보통 얼마 만에 가는지 알려 줍니다.`);
+}
+function note(name = '') { store.set('swi-log', [...store.get('swi-log', []), { t: Date.now(), name }].slice(-300)); diary(); $('diary').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
+$('did').addEventListener('click', () => note()); $('undo').addEventListener('click', () => { store.set('swi-log', store.get('swi-log', []).slice(0, -1)); diary(); }); setInterval(diary, 30000);
 const at = e => { const b = map.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 100].map(v => Math.min(96, Math.max(4, v))); };
 let drag = false;
 map.addEventListener('pointerdown', e => { drag = true; map.setPointerCapture(e.pointerId); from = back(...at(e)); draw(); });
@@ -64,10 +90,9 @@ $('here').addEventListener('click', () => {
   say('위치를 찾고 있습니다.');
   navigator.geolocation.getCurrentPosition(async p => {
     const pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-    try { say('경기도 화장실 목록을 받고 있습니다.'); const r = await fetch(`${ROOT}toilets.json`); if (!r.ok) throw 0;
-      const all = await r.json(), near = all.filter(t => meters(pos, t) < 2500);
+    try { say('경기도 화장실 목록을 받고 있습니다.'); const all = await list(), near = all.filter(t => meters(pos, t) < 2500);
       if (!near.length) return say('지금 계신 곳 근처 자료가 없습니다. 아직 경기도만 됩니다.');
-      toilets = near; from = pos; center = { ...pos }; $('placeinfo').hidden = true; draw();
+      toilets = near; origin = { ...pos }; from = pos; center = { ...pos }; $('placeinfo').hidden = true; draw();
     } catch { say('화장실 목록을 받지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
   }, () => say('위치를 받지 못했습니다. 지도에서 아이를 옮기세요.'), { enableHighAccuracy: true, timeout: 8000 });
 });
@@ -75,4 +100,4 @@ $('send').addEventListener('click', async () => {
   const text = $('status').textContent, url = location.href;
   try { if (navigator.share) await navigator.share({ title: document.title, text, url }); else { await navigator.clipboard.writeText(`${text} ${url}`); $('send').textContent = '복사했습니다'; } } catch {}
 });
-draw();
+$('hold').value = store.get('swi-hold', 5); diary(); draw();
