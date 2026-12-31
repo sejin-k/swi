@@ -53,7 +53,7 @@ ${ICON}<style>${css}</style></head><body><main>
 <p class="src">출처: GenRank.com ${gen('c/places-entertainment', '엔터테인먼트 시설')}, ${gen('c/places-cultural', '박물관 및 문화 명소')}, ${kor(d.family.weeks[0])}부터 ${kor(d.family.weeks.at(-1))}까지.</p></section>
 <h2>다른 곳 보기</h2><select id="place" aria-label="장소">${d.places.map(x => `<option value="${esc(x.slug)}"${x === p ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
 <h2>AI에게 물은 말로 찾기</h2><ul class="qs">${d.questions.map(x => `<li><a href="${root}q/${encodeURIComponent(x.slug)}/">${esc(x.text)}</a></li>`).join('')}</ul>
-<p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 휴대폰 밖으로 보내지 않습니다.</p>
+<p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 서버로 보내지 않습니다. [보내기]를 누를 때만 아이가 선 자리가 주소에 담깁니다.</p>
 <p class="note">화장실: <a href="https://data.gg.go.kr/">경기데이터드림</a> 공중화장실 현황(제공표준). 유료 시설 안쪽 화장실은 빠져 있을 수 있습니다. 지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자.</p>
 </main><script type="module">const ROOT=${json(root)},DATA=${json({ place: { lat: p.lat, lng: p.lng }, toilets: near })};
 ${logic}
