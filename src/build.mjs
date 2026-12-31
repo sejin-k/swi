@@ -9,7 +9,10 @@ const kor = w => { const [y, m, x] = w.split('-').map(Number); return `${y}년 $
 const gen = (path, text) => `<a href="https://www.genrank.com/ko-kr/${path}">${esc(text)}</a>`;
 const has = async f => access(f).then(() => true, () => false);
 
-const H = 3, worst = Math.min(...d.places.map(p => p.gaps[H])), ranked = [...d.places].sort((a, b) => b.gaps[5] - a.gaps[5]);
+const H = 3, worst = Math.min(...d.places.map(p => p.gaps[H])), ranked = [...d.places].sort((a, b) => a.gaps[5] - b.gaps[5]), said = [...d.places].sort((a, b) => b.answers - a.answers);
+// AI가 많이 말한 순서와 화장실 순서가 어긋나는 곳을 한 문장으로 적는다. 어긋나지 않으면 적지 않는다.
+const off = said.filter(p => p.answers >= 5).map(p => ({ p, rank: ranked.filter(x => x.gaps[5] < p.gaps[5]).length + 1 })).sort((a, b) => b.rank - a.rank)[0];
+const second = off && off.rank > d.places.length / 2 ? ` ${esc(off.p.name)}${(off.p.name.charCodeAt(off.p.name.length - 1) - 0xac00) % 28 ? '은' : '는'} AI 답에 ${said.filter(x => x.answers > off.p.answers).length + 1}번째로 많이 나왔지만(${off.p.answers}개), 5분 기준으로는 ${off.rank}번째입니다.` : '';
 const ICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='5' fill='%23ffcf24'/%3E%3Ccircle cx='5' cy='3' r='1.3' fill='%2314342b'/%3E%3Cpath d='M5 4.5v2M3 5.4l2-.6 2 .6M3.6 8.6 5 6.5l1.4 2.1' stroke='%2314342b' fill='none'/%3E%3C/svg%3E">`;
 const gapRows = (list, root, extra = () => '') => `<ol class="gaps">${list.map(x => `<li data-g="${Object.values(x.gaps).join()}"><a href="${root}p/${encodeURIComponent(x.slug)}/">${esc(x.name)}</a><b>${x.gaps[5]}%</b><i style="--w:${x.gaps[5]}%"></i>${extra(x)}</li>`).join('')}</ol>`;
 const GAPNOTE = '넓이는 장소 가운데에서 반경 500m를 20m 간격으로 나눠 잽니다. 물, 산, 건물 자리도 들어가고, 자료에 없는 유료 시설 안 화장실은 빠져 있습니다.';
@@ -40,12 +43,14 @@ ${ICON}<style>${css}</style></head><body><main>
 <div id="sign"><p id="signtop">다음 화장실</p><div><svg id="arrow" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8 0H3.2V10H-3.2V0H-8Z"/></svg><strong id="signname">${first[0] ? esc(first[0].name) : '자료에 없음'}</strong><b id="signmin">${first[0] ? first[0].min + '분' : ''}</b></div><p id="status" role="status">아이를 끌면 표지판이 바뀝니다.</p></div>
 <svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자<span id="osmerr" hidden>. 지도 그림을 받지 못했습니다. 화장실 위치와 시간은 그대로 쓸 수 있습니다.</span></p>
 <div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
-<p id="legend"><i></i><span>빨간 곳에서는 5분 안에 닿는 화장실이 자료에 없습니다.</span></p>
+<button id="walk" type="button" aria-pressed="false">같이 걷기</button><p id="walknote">걷는 동안 표지판이 따라옵니다. 마지막 화장실에서 멀어지기 전에 소리로 알립니다.</p>
+<p id="net" hidden>인터넷이 끊겼습니다. 이미 받은 이 근처 화장실은 계속 찾을 수 있습니다.</p><noscript><p class="fact">자바스크립트가 꺼져 있어 지도를 움직일 수 없습니다. 아래 목록은 이 장소에서 가까운 화장실입니다.</p></noscript>
+<p id="legend"><i></i><span>빨간 곳에서는 5분 안에 닿는 화장실이 자료에 없습니다.</span></p><button id="retry" type="button" hidden>목록 다시 받기</button>
 <label for="hold">아이가 참을 수 있는 시간 <output id="holdv">5분</output></label><input id="hold" type="range" min="2" max="15" value="5">
 <ol id="list">${first.map(t => `<li>${esc(t.name)}, 아이 걸음 약 ${t.min}분</li>`).join('')}</ol>
 <section id="diary"><h2>쉬 수첩</h2><p id="diarytext">다녀올 때마다 [쉬 했어요]를 누르면 우리 아이가 보통 얼마 만에 가는지 알려 줍니다.</p><div class="act"><button id="did" type="button">쉬 했어요</button><button id="undo" type="button" hidden>방금 기록 지우기</button></div></section>
-<section><h2>AI가 추천한 ${d.places.length}곳, <span class="holdtext">5분</span> 참는 아이가 제때 못 닿는 넓이</h2><p class="fact">3분밖에 못 참으면 ${d.places.length}곳 모두에서 반경 500m의 ${worst}% 이상이 빨간 곳입니다.</p>${gapRows(ranked, root)}
-<p class="note">위의 시간 막대를 옮기면 함께 바뀝니다. ${GAPNOTE}</p><p class="src">장소 출처: GenRank.com ${gen('c/places', '장소')}, ${kor(d.week)} AI 답.</p></section>
+<section><h2><span class="holdtext">5분</span> 참는 아이와 갈 만한 순서</h2><p class="fact">AI 답에 나온 경기도 ${d.places.length}곳을 화장실에 제때 못 닿는 넓이가 좁은 곳부터 놓았습니다.${second}</p>${gapRows(ranked, root, x => `<small>AI 답 ${x.answers}개에 나옴</small>`)}
+<p class="note">위의 시간 막대를 옮기면 순서도 바뀝니다. 3분밖에 못 참으면 ${d.places.length}곳 모두 ${worst}% 이상입니다. ${GAPNOTE}</p><p class="src">장소 출처: GenRank.com ${gen('c/places', '장소')}, ${kor(d.week)} AI 답.</p><p class="src" id="stale" hidden></p></section>
 <section id="placeinfo"><h2>AI는 화장실을 말하지 않았습니다</h2>
 <p class="fact">${p.answers >= 5 ? `${esc(p.name)} 이름이 나온 AI 답 ${p.answers}개 가운데 화장실을 말한 답은 ${p.said}개입니다.` : `${esc(p.name)} 등 경기도에서 갈 만한 ${d.places.length}곳의 이름이 나온 AI 답 ${d.recs}개 가운데 화장실을 말한 답은 ${d.recSaid}개입니다.`} 이 자리에서 2.5km 안에는 공중·개방화장실 ${p.near}곳이 있습니다.</p>
 <p class="src">출처: GenRank.com ${gen(`e/${encodeURIComponent(p.slug)}`, p.name)}, ${kor(p.week)} 측정. 물은 질문: ${p.questions.map(q => gen(`q/${encodeURIComponent(q.slug)}`, q.text)).join(' / ')}</p></section>
@@ -55,7 +60,7 @@ ${ICON}<style>${css}</style></head><body><main>
 <h2>AI에게 물은 말로 찾기</h2><ul class="qs">${d.questions.map(x => `<li><a href="${root}q/${encodeURIComponent(x.slug)}/">${esc(x.text)}</a></li>`).join('')}</ul>
 <p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 서버로 보내지 않습니다. [보내기]를 누를 때만 아이가 선 자리가 주소에 담깁니다.</p>
 <p class="note">화장실: <a href="https://data.gg.go.kr/">경기데이터드림</a> 공중화장실 현황(제공표준). 유료 시설 안쪽 화장실은 빠져 있을 수 있습니다. 지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자.</p>
-</main><script type="module">const ROOT=${json(root)},DATA=${json({ place: { lat: p.lat, lng: p.lng }, toilets: near })};
+</main><script type="module">const ROOT=${json(root)},DATA=${json({ week: d.week, place: { lat: p.lat, lng: p.lng }, toilets: near })};
 ${logic}
 ${app}</script></body></html>`;
 }
