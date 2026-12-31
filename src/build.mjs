@@ -29,16 +29,16 @@ async function page(p, home) {
   const root = home ? './' : '../../', url = home ? BASE : `${BASE}p/${encodeURIComponent(p.slug)}/`;
   const near = all.filter(t => meters(p, t) < 2500), first = plan(p, near, { now: null, limit: 3 });
   const title = home ? '쉬! 아이 걸음으로 제때 닿는 화장실' : `${p.name} 화장실, 아이 걸음으로 몇 분? | 쉬!`;
-  const desc = home ? `아이가 “쉬 마려워!” 할 때, 지도에서 아이를 옮기면 가장 가까운 화장실까지 발자국이 이어집니다. 경기도 공중·개방화장실 ${d.total.toLocaleString('ko-KR')}곳.`
+  const desc = home ? `지도에서 아이를 끌고 가면 ‘다음 화장실’ 표지판이 방향과 시간을 바꿔 가며 알려 줍니다. 화장실이 없는 곳에 들어서면 마지막 화장실을 짚어 줍니다. 경기도 공중·개방화장실 ${d.total.toLocaleString('ko-KR')}곳.`
     : `${p.name} 근처 공중·개방화장실 ${p.near}곳에서 아이 걸음으로 가장 가까운 곳을 찾습니다. 어린이 변기와 기저귀교환대도 표시합니다.`;
   const og = await has(`og/${home ? 'home' : p.slug}.png`) ? `${BASE}og/${encodeURIComponent(home ? 'home' : p.slug)}.png` : null;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
 ${ICON}<style>${css}</style></head><body><main>
-<p class="say">“쉬 마려워!”</p><h1>${home ? '아이를 옮기면<br>화장실까지 발자국이 나요' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
-<p id="status" role="status">${first[0] ? `${esc(first[0].name)}, 아이 걸음 약 ${first[0].min}분` : '가까운 화장실이 자료에 없습니다.'}</p>
-<svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자</p>
+<p class="say">“쉬 마려워!”</p><h1>${home ? '아이를 끌고 가면<br>다음 화장실이 바뀝니다' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
+<div id="sign"><p id="signtop">다음 화장실</p><div><svg id="arrow" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8 0H3.2V10H-3.2V0H-8Z"/></svg><strong id="signname">${first[0] ? esc(first[0].name) : '자료에 없음'}</strong><b id="signmin">${first[0] ? first[0].min + '분' : ''}</b></div><p id="status" role="status">아이를 끌면 표지판이 바뀝니다.</p></div>
+<svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자<span id="osmerr" hidden>. 지도 그림을 받지 못했습니다. 화장실 위치와 시간은 그대로 쓸 수 있습니다.</span></p>
 <div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
 <p id="legend"><i></i><span>빨간 곳에서는 5분 안에 닿는 화장실이 자료에 없습니다.</span></p>
 <label for="hold">아이가 참을 수 있는 시간 <output id="holdv">5분</output></label><input id="hold" type="range" min="2" max="15" value="5">
