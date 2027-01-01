@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { meters, walkMinutes, isOpen, plan, gap, reach, rhythm } from '../src/plan.mjs';
+import { meters, walkMinutes, isOpen, plan, gap, reach, rhythm, route } from '../src/plan.mjs';
 import { client, summarize } from '../src/genrank.mjs';
 const at = (h, m = 0) => new Date(2027, 0, 5, h, m);
 test('거리: 위도 0.01도는 약 1112m', () => assert.ok(Math.abs(meters({ lat: 37, lng: 127 }, { lat: 37.01, lng: 127 }) - 1112) < 2));
@@ -74,4 +74,14 @@ test('쉬 간격: 3번 모이기 전에는 말하지 않고, 밤을 넘긴 간�
   assert.equal(rhythm([t(5, 9), t(5, 10), t(5, 11)]), null);
   assert.deepEqual(rhythm([t(5, 9), t(5, 10), t(5, 12), t(5, 13, 30), t(6, 0, 30)]), { count: 3, every: 90 });
   assert.equal(rhythm([t(5, 9), t(5, 9, 1), t(5, 9, 2), t(5, 9, 3)]), null);
+});
+
+test('미리 들를 곳: 못 닿는 곳에 들어서기 직전 화장실을 차례로, 짧은 빨간 곳은 지나침', () => {
+  const o = { lat: 37.3, lng: 127 }, up = m => ({ lat: 37.3 + m / 111195, lng: 127 }), t = (name, m) => ({ name, ...up(m), hours: '24시간' });
+  const ts = [t('A', 0), t('B', 800), t('C', 1180)], find = p => plan(p, ts, { hold: 5, now: at(12), limit: 1 })[0]; // 5분이면 192m까지 닿는다
+  const r = route([o, up(700), up(1500)], find);
+  assert.deepEqual(r.stops.map(s => [s.name, s.red]), [['A', 8], ['C', 3]]);
+  assert.equal(r.meters, 1500); assert.equal(r.minutes, 30); assert.equal(r.startsRed, false);
+  const all = route([o, up(150)], find); assert.equal(all.stops.length, 0);
+  assert.equal(route([up(400), up(500)], find).startsRed, true);
 });

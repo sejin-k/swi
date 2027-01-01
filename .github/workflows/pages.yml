@@ -8,7 +8,7 @@ concurrency: { group: pages }
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url || steps.again.outputs.page_url }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,4 +28,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: d
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # 방금 올린 파일을 GitHub가 바로 찾지 못해 실패할 때가 있다. 조금 쉬고 한 번 더 한다.
+      - if: steps.d.outcome == 'failure'
+        run: sleep 30
+      - id: again
+        if: steps.d.outcome == 'failure'
         uses: actions/deploy-pages@v4

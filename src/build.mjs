@@ -4,7 +4,7 @@ const BASE = process.env.SITE_URL ?? 'https://sejin-k.github.io/swi/';
 const d = JSON.parse(await readFile('data/data.json', 'utf8')), all = JSON.parse(await readFile('data/toilets.json', 'utf8'));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const json = x => JSON.stringify(x).replace(/</g, '\\u003c');
-const logic = (await readFile('src/plan.mjs', 'utf8')).replace(/^export /gm, ''), css = await readFile('src/style.css', 'utf8'), app = await readFile('src/app.js', 'utf8');
+const logic = (await readFile('src/plan.mjs', 'utf8')).replace(/^export /gm, ''), css = await readFile('src/style.css', 'utf8'), app = (await Promise.all(['base', 'map', 'notices', 'diary', 'drag', 'route', 'walk', 'start'].map(f => readFile(`src/app/${f}.js`, 'utf8')))).join('\n'); // 한 페이지에 차례로 이어 붙인다
 const kor = w => { const [y, m, x] = w.split('-').map(Number); return `${y}년 ${m}월 ${x}일 주`; };
 const gen = (path, text) => `<a href="https://www.genrank.com/ko-kr/${path}">${esc(text)}</a>`;
 const has = async f => access(f).then(() => true, () => false);
@@ -32,16 +32,17 @@ async function page(p, home) {
   const root = home ? './' : '../../', url = home ? BASE : `${BASE}p/${encodeURIComponent(p.slug)}/`;
   const near = all.filter(t => meters(p, t) < 2500), first = plan(p, near, { now: null, limit: 3 });
   const title = home ? '쉬! 아이 걸음으로 제때 닿는 화장실' : `${p.name} 화장실, 아이 걸음으로 몇 분? | 쉬!`;
-  const desc = home ? `지도에서 아이를 끌고 가면 ‘다음 화장실’ 표지판이 방향과 시간을 바꿔 가며 알려 줍니다. 화장실이 없는 곳에 들어서면 마지막 화장실을 짚어 줍니다. 경기도 공중·개방화장실 ${d.total.toLocaleString('ko-KR')}곳.`
+  const desc = home ? `지도에 갈 길을 그으면, 참을 수 있는 시간에 맞춰 미리 들를 화장실을 차례로 알려 줍니다. 걷는 동안에는 ‘다음 화장실’ 표지판이 따라옵니다. 경기도 공중·개방화장실 ${d.total.toLocaleString('ko-KR')}곳.`
     : `${p.name} 근처 공중·개방화장실 ${p.near}곳에서 아이 걸음으로 가장 가까운 곳을 찾습니다. 어린이 변기와 기저귀교환대도 표시합니다.`;
   const og = await has(`og/${home ? 'home' : p.slug}.png`) ? `${BASE}og/${encodeURIComponent(home ? 'home' : p.slug)}.png` : null;
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website">${og ? `<meta property="og:image" content="${og}"><meta name="twitter:card" content="summary_large_image">` : ''}
 ${ICON}<style>${css}</style></head><body><main>
-<p class="say">“쉬 마려워!”</p><h1>${home ? '아이를 끌고 가면<br>다음 화장실이 바뀝니다' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
-<div id="sign"><p id="signtop">다음 화장실</p><div><svg id="arrow" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8 0H3.2V10H-3.2V0H-8Z"/></svg><strong id="signname">${first[0] ? esc(first[0].name) : '자료에 없음'}</strong><b id="signmin">${first[0] ? first[0].min + '분' : ''}</b></div><p id="status" role="status">아이를 끌면 표지판이 바뀝니다.</p></div>
+<p class="say">“쉬 마려워!”</p><h1>${home ? '갈 길을 그으면<br>미리 들를 화장실이 나옵니다' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
+<div id="sign"><p id="signtop">다음 화장실</p><div><svg id="arrow" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8 0H3.2V10H-3.2V0H-8Z"/></svg><strong id="signname">${first[0] ? esc(first[0].name) : '자료에 없음'}</strong><b id="signmin">${first[0] ? first[0].min + '분' : ''}</b></div><p id="status" role="status">지도에서 아이를 끌어 갈 길을 그으세요.</p></div>
 <svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자<span id="osmerr" hidden>. 지도 그림을 받지 못했습니다. 화장실 위치와 시간은 그대로 쓸 수 있습니다.</span></p>
+<section id="route" aria-live="polite" hidden><h2 id="routehead">미리 들를 곳</h2><p id="routetext"></p><ol id="stops"></ol></section>
 <div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
 <button id="walk" type="button" aria-pressed="false">같이 걷기</button><p id="walknote">걷는 동안 표지판이 따라옵니다. 마지막 화장실에서 멀어지기 전에 소리로 알립니다.</p>
 <p id="net" hidden>인터넷이 끊겼습니다. 이미 받은 이 근처 화장실은 계속 찾을 수 있습니다.</p><noscript><p class="fact">자바스크립트가 꺼져 있어 지도를 움직일 수 없습니다. 아래 목록은 이 장소에서 가까운 화장실입니다.</p></noscript>
@@ -49,7 +50,7 @@ ${ICON}<style>${css}</style></head><body><main>
 <label for="hold">아이가 참을 수 있는 시간 <output id="holdv">5분</output></label><input id="hold" type="range" min="2" max="15" value="5">
 <ol id="list">${first.map(t => `<li>${esc(t.name)}, 아이 걸음 약 ${t.min}분</li>`).join('')}</ol>
 <section id="diary"><h2>쉬 수첩</h2><p id="diarytext">다녀올 때마다 [쉬 했어요]를 누르면 우리 아이가 보통 얼마 만에 가는지 알려 줍니다.</p><div class="act"><button id="did" type="button">쉬 했어요</button><button id="undo" type="button" hidden>방금 기록 지우기</button></div></section>
-<section><h2><span class="holdtext">5분</span> 참는 아이와 갈 만한 순서</h2><p class="fact">AI 답에 나온 경기도 ${d.places.length}곳을 화장실에 제때 못 닿는 넓이가 좁은 곳부터 놓았습니다.${second}</p>${gapRows(ranked, root, x => `<small>AI 답 ${x.answers}개에 나옴</small>`)}
+<section><h2><span class="holdtext">5분</span> 참는 아이와 갈 만한 순서</h2><p class="fact">AI 답에 나온 경기도 ${d.places.length}곳을 화장실에 제때 못 닿는 넓이가 좁은 곳부터 놓았습니다.${second}</p>${gapRows(ranked, root, x => `<small>출처: GenRank.com ${gen(`e/${encodeURIComponent(x.slug)}`, `AI 답 ${x.answers}개에 나옴`)}, ${kor(d.week)}</small>`)}
 <p class="note">위의 시간 막대를 옮기면 순서도 바뀝니다. 3분밖에 못 참으면 ${d.places.length}곳 모두 ${worst}% 이상입니다. ${GAPNOTE}</p><p class="src">장소 출처: GenRank.com ${gen('c/places', '장소')}, ${kor(d.week)} AI 답.</p><p class="src" id="stale" hidden></p></section>
 <section id="placeinfo"><h2>AI는 화장실을 말하지 않았습니다</h2>
 <p class="fact">${p.answers >= 5 ? `${esc(p.name)} 이름이 나온 AI 답 ${p.answers}개 가운데 화장실을 말한 답은 ${p.said}개입니다.` : `${esc(p.name)} 등 경기도에서 갈 만한 ${d.places.length}곳의 이름이 나온 AI 답 ${d.recs}개 가운데 화장실을 말한 답은 ${d.recSaid}개입니다.`} 이 자리에서 2.5km 안에는 공중·개방화장실 ${p.near}곳이 있습니다.</p>
@@ -58,7 +59,7 @@ ${ICON}<style>${css}</style></head><body><main>
 <p class="src">출처: GenRank.com ${gen('c/places-entertainment', '엔터테인먼트 시설')}, ${gen('c/places-cultural', '박물관 및 문화 명소')}, ${kor(d.family.weeks[0])}부터 ${kor(d.family.weeks.at(-1))}까지.</p></section>
 <h2>다른 곳 보기</h2><select id="place" aria-label="장소">${d.places.map(x => `<option value="${esc(x.slug)}"${x === p ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
 <h2>AI에게 물은 말로 찾기</h2><ul class="qs">${d.questions.map(x => `<li><a href="${root}q/${encodeURIComponent(x.slug)}/">${esc(x.text)}</a></li>`).join('')}</ul>
-<p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 모으지 않고 휴대폰에만 둡니다. 다만 지도 그림을 받을 때 보고 있는 구역이 OpenStreetMap에 전달됩니다. [보내기]를 누를 때만 아이가 선 자리가 주소에 담깁니다.</p>
+<p class="note">걷는 시간은 직선거리에 1.3을 곱하고 아이 걸음을 시속 3km로 보아 어림한 값이라 강, 큰길, 담이 있으면 더 걸립니다. 처음 위치는 그 장소 화장실들의 가운데입니다. 문이 잠겼으면 [잠겼어요]를 눌러 다음 곳을 보세요. 위치와 누른 기록은 모으지 않고 휴대폰에만 둡니다. 다만 지도 그림을 받을 때 보고 있는 구역이 OpenStreetMap에 전달됩니다. [보내기]를 누를 때만 아이가 선 자리와 그은 길이 주소에 담깁니다.</p>
 <p class="note">화장실: <a href="https://data.gg.go.kr/">경기데이터드림</a> 공중화장실 현황(제공표준). 유료 시설 안쪽 화장실은 빠져 있을 수 있습니다. 지도: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자.</p>
 </main><script type="module">const ROOT=${json(root)},DATA=${json({ week: d.week, place: { lat: p.lat, lng: p.lng }, toilets: near })};
 ${logic}
