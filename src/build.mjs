@@ -42,7 +42,7 @@ ${ICON}<style>${css}</style></head><body><main>
 <p class="say">“쉬 마려워!”</p><h1>${home ? '갈 길을 그으면<br>미리 들를 화장실이 나옵니다' : `${esc(p.name)}에서<br>제일 가까운 화장실`}</h1>
 <div id="sign"><p id="signtop">다음 화장실</p><div><svg id="arrow" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10 8 0H3.2V10H-3.2V0H-8Z"/></svg><strong id="signname">${first[0] ? esc(first[0].name) : '자료에 없음'}</strong><b id="signmin">${first[0] ? first[0].min + '분' : ''}</b></div><p id="status" role="status">지도에서 아이를 끌어 갈 길을 그으세요.</p></div>
 <svg id="map" viewBox="0 0 100 100" aria-label="아이와 주변 화장실 지도"></svg><p class="osm">지도 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자<span id="osmerr" hidden>. 지도 그림을 받지 못했습니다. 화장실 위치와 시간은 그대로 쓸 수 있습니다.</span></p>
-<section id="route" aria-live="polite" hidden><h2 id="routehead">미리 들를 곳</h2><p id="routetext"></p><ol id="stops"></ol></section>
+<section id="route" aria-live="polite" hidden><h2 id="routehead">미리 들를 화장실</h2><p id="routetext"></p><ol id="stops"></ol></section>
 <div class="tools"><button id="here" type="button">내 위치</button><button id="send" type="button">보내기</button><button id="in" class="z" type="button" aria-label="확대">+</button><button id="out" class="z" type="button" aria-label="축소">−</button></div>
 <button id="walk" type="button" aria-pressed="false">같이 걷기</button><p id="walknote">걷는 동안 표지판이 따라옵니다. 마지막 화장실에서 멀어지기 전에 소리로 알립니다.</p>
 <p id="net" hidden>인터넷이 끊겼습니다. 이미 받은 이 근처 화장실은 계속 찾을 수 있습니다.</p><noscript><p class="fact">자바스크립트가 꺼져 있어 지도를 움직일 수 없습니다. 아래 목록은 이 장소에서 가까운 화장실입니다.</p></noscript>

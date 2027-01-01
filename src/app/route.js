@@ -1,4 +1,4 @@
-// 미리 들를 곳: 그은 길을 15m마다 짚어 보고, 빨간 곳에 들어서기 전 마지막 화장실을 차례로 뽑는다.
+// 미리 들를 화장실: 그은 길을 15m마다 짚어 보고, 빨간 곳에 들어서기 전 마지막 화장실을 차례로 뽑는다.
 const LONG_ENOUGH = 150; // 이보다 짧으면 길이라기보다 아이를 옮겨 본 것이다
 let finishing = 0;
 async function finish() {
@@ -34,7 +34,7 @@ async function finish() {
   const walkText = `그은 길은 약 ${way.meters}m, 아이 걸음으로 ${way.minutes}분입니다.`;
   showRoute(
     way.stops.length
-      ? `${walkText} ${hold}분 참는 아이라면 빨간 곳에 들어서기 전에 들르세요.${way.startsRed ? ' 출발하는 자리도 빨간 곳이라 나서기 전에 한 번 다녀오세요.' : ''}`
+      ? `${walkText} 아이가 마렵다고 하기 전에 아래 화장실에 먼저 다녀오세요. 지나치면 한동안 제때 갈 곳이 없습니다.${way.startsRed ? ' 출발하는 자리도 빨간 곳이라 나서기 전에 한 번 다녀오세요.' : ''}`
       : way.startsRed
         ? `${walkText} 출발하는 자리부터 빨간 곳이라 나서기 전에 다녀오세요.`
         : `${walkText} 어디서든 ${hold}분 안에 닿는 화장실이 있습니다.`,
@@ -55,14 +55,14 @@ function fit() {
 function showRoute(text) {
   const stops = way?.stops ?? [];
   $('routetext').textContent = text;
-  $('routehead').textContent = stops.length ? `미리 들를 곳 ${stops.length}곳` : '이 길은';
+  $('routehead').textContent = stops.length ? `미리 들를 화장실 ${stops.length}곳` : '이 길은';
   $('stops').replaceChildren(
     ...stops.map((s) => {
       const li = document.createElement('li'),
         name = document.createElement('b'),
         why = document.createElement('span');
       name.textContent = s.name;
-      why.textContent = `지나면 빨간 곳을 ${s.red}분 걷습니다`;
+      why.textContent = `여기를 지나면 약 ${s.red}분 걷는 동안 ${$('hold').value}분 안에 닿는 화장실이 없습니다`;
       li.append(name, why);
       return li;
     }),
